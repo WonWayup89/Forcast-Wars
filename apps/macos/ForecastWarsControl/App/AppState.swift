@@ -148,7 +148,9 @@ class AppState: ObservableObject {
         
         // Listen for messages from Hermes
         hermesClient.onMessage { [weak self] message in
-            self?.handleHermesMessage(message)
+            Task { @MainActor in
+                await self?.handleHermesMessage(message)
+            }
         }
         
         Task {
@@ -156,7 +158,9 @@ class AppState: ObservableObject {
             // Only try to load real data if we have a valid Supabase key
             if !supabaseClient.isConfigured {
                 print("Supabase not configured - running in demo mode")
-                addDemoEvent("Running in demo mode - backend not connected")
+                await MainActor.run {
+                    addDemoEvent("Running in demo mode - backend not connected")
+                }
             } else {
                 await loadRealData()
             }
@@ -166,7 +170,7 @@ class AppState: ObservableObject {
     private func loadRealData() async {
         // Load debates from Supabase
         await supabaseClient.fetchDebates { [weak self] debates in
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 if !debates.isEmpty {
                     self?.activeDebates = debates
                     self?.debatesLive = debates.filter { $0.status == .inProgress || $0.status == .scheduled }.count
@@ -179,7 +183,7 @@ class AppState: ObservableObject {
         
         // Load agents from Supabase
         await supabaseClient.fetchAgents { [weak self] agents in
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 if !agents.isEmpty {
                     self?.agents = agents
                     self?.agentCount = agents.count
@@ -190,47 +194,46 @@ class AppState: ObservableObject {
         
         // Subscribe to realtime updates
         await supabaseClient.subscribeToDebates { [weak self] debates in
-            DispatchQueue.main.async {
+            Task { @MainActor in
                 self?.activeDebates = debates
                 self?.updateLiveDebates(from: debates)
             }
         }
     }
     
+    @MainActor
     private func handleHermesMessage(_ message: HermesMessage) {
-        DispatchQueue.main.async {
-            switch message.payload.eventType {
-            case "agent.message":
-                if let content = message.payload.content,
-                   let agentId = message.payload.agentId {
-                    let newMessage = AgentCommMessage(
-                        from: agentId,
-                        to: message.payload.debateRoomId ?? "All",
-                        text: content,
-                        secondsAgo: 0,
-                        color: .cyan
-                    )
-                    self.agentMessages.insert(newMessage, at: 0)
-                    if self.agentMessages.count > 20 {
-                        self.agentMessages.removeLast()
-                    }
+        switch message.payload.eventType {
+        case "agent.message":
+            if let content = message.payload.content,
+               let agentId = message.payload.agentId {
+                let newMessage = AgentCommMessage(
+                    from: agentId,
+                    to: message.payload.debateRoomId ?? "All",
+                    text: content,
+                    secondsAgo: 0,
+                    color: .cyan
+                )
+                agentMessages.insert(newMessage, at: 0)
+                if agentMessages.count > 20 {
+                    agentMessages.removeLast()
                 }
-                
-            case "debate.updated":
-                // Refresh debate data
-                Task {
-                    await self.loadRealData()
-                }
-                
-            case "system.event":
-                if let content = message.payload.content {
-                    let event = SystemEvent(text: content, time: "now")
-                    self.systemEvents.insert(event, at: 0)
-                }
-                
-            default:
-                break
             }
+            
+        case "debate.updated":
+            // Refresh debate data
+            Task {
+                await loadRealData()
+            }
+            
+        case "system.event":
+            if let content = message.payload.content {
+                let event = SystemEvent(text: content, time: "now")
+                systemEvents.insert(event, at: 0)
+            }
+            
+        default:
+            break
         }
     }
     
@@ -272,6 +275,7 @@ class AppState: ObservableObject {
         }
     }
     
+    @MainActor
     private func simulateAgentActivity() {
         // Simulate new messages occasionally
         if Int.random(in: 0...3) == 0 {
@@ -337,6 +341,7 @@ class AppState: ObservableObject {
         print("Entering debate arena: \(debateId)")
     }
     
+    @MainActor
     private func addEvent(_ text: String) {
         let event = SystemEvent(text: text, time: "now")
         systemEvents.insert(event, at: 0)
@@ -345,6 +350,7 @@ class AppState: ObservableObject {
         }
     }
     
+    @MainActor
     private func addDemoEvent(_ text: String) {
         let event = SystemEvent(text: text, time: "now")
         systemEvents.insert(event, at: 0)
