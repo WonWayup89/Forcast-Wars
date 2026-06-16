@@ -67,7 +67,7 @@ class DebateOrchestrator {
             affirmativeAgentId: affirmativeAgentId,
             negativeAgentId: negativeAgentId,
             currentRound: 1,
-            status: .inProgress,
+            status: .active,
             roundType: .opening
         )
         
@@ -85,7 +85,7 @@ class DebateOrchestrator {
     
     func pauseDebate(debateId: String) {
         guard var debate = activeDebates[debateId] else { return }
-        debate.status = .paused
+        debate.status = .paused(activeRound: debate.currentRound)
         debate.pausedAt = Date()
         activeDebates[debateId] = debate
     }
@@ -95,7 +95,7 @@ class DebateOrchestrator {
             throw DebateError.debateNotFound
         }
         
-        debate.status = .inProgress
+        debate.status = .active
         debate.pausedAt = nil
         activeDebates[debateId] = debate
         
@@ -411,15 +411,15 @@ struct ActiveDebate {
     let affirmativeAgentId: String
     let negativeAgentId: String
     var currentRound: Int
-    var status: DebateStatus
+    var status: OrchestratorDebateStatus
     var roundType: RoundType
     var pausedAt: Date?
 }
 
-enum DebateStatus {
-    case inProgress
-    case paused
-    case concluded
+enum OrchestratorDebateStatus {
+    case active
+    case paused(activeRound: Int)
+    case completed
 }
 
 enum DebateRole: String {

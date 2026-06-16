@@ -79,9 +79,7 @@ struct AgentLeaderboard: View {
                     rank: index + 1,
                     name: agent.name,
                     subtitle: agent.specialty,
-                    avatar: {
-                        AgentAvatar(agent: agent, size: .medium, showStatus: false)
-                    },
+                    avatar: AnyView(AgentAvatar(agent: agent, size: .medium, showStatus: false)),
                     score: Int(agent.accuracyScore),
                     scoreLabel: "Accuracy",
                     secondaryStat: "\(agent.debateWins)W / \(agent.debateLosses)L",
@@ -102,11 +100,11 @@ struct UserLeaderboard: View {
     }
 }
 
-struct LeaderboardRow<Avatar: View>: View {
+struct LeaderboardRow: View {
     let rank: Int
     let name: String
     let subtitle: String
-    let avatar: Avatar
+    let avatar: AnyView
     let score: Int
     let scoreLabel: String
     let secondaryStat: String

@@ -1,0 +1,728 @@
+{
+  "builtTestProducts" : [
+
+  ],
+  "copyCommands" : {
+
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.ForecastWarsControl-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/sources",
+      "importPath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/ModelRouter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/OllamaClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/OpenAIClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/AppState.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/FWColors.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/ForecastWarsControlApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateOrchestrator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebatePrompts.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateRunner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Agent.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Debate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Message.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Prediction.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/User.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/HermesClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/SupabaseClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/AgentAvatar.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/GlassCard.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/LiveBadge.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/MessageBubble.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentsView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/DebatesView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/LeaderboardView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/OverviewView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/SidebarView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "ForecastWarsControl",
+      "moduleOutputPath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/Modules/ForecastWarsControl.swiftmodule",
+      "objects" : [
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ModelRouter.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OllamaClient.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OpenAIClient.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AppState.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/FWColors.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ForecastWarsControlApp.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebateOrchestrator.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatePrompts.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebateRunner.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Agent.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Debate.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Message.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Prediction.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/User.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/HermesClient.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SupabaseClient.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentAvatar.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/GlassCard.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LiveBadge.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/MessageBubble.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentsView.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatesView.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LeaderboardView.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OverviewView.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SettingsView.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SidebarView.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j12",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "ForecastWarsControl_main",
+        "-swift-version",
+        "5",
+        "-suppress-warnings",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "forecastwarscontrol"
+      ],
+      "outputFileMapPath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ModelRouter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OllamaClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OpenAIClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AppState.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/FWColors.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ForecastWarsControlApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebateOrchestrator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatePrompts.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebateRunner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Agent.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Debate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Message.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Prediction.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/User.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/HermesClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SupabaseClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentAvatar.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/GlassCard.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LiveBadge.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/MessageBubble.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatesView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LeaderboardView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OverviewView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SettingsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SidebarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/Modules/ForecastWarsControl.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/ModelRouter.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/OllamaClient.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/OpenAIClient.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/AppState.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/FWColors.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/ForecastWarsControlApp.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateOrchestrator.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebatePrompts.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateRunner.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Agent.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Debate.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Message.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Prediction.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/User.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/HermesClient.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/SupabaseClient.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/AgentAvatar.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/GlassCard.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/LiveBadge.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/MessageBubble.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentsView.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/DebatesView.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/LeaderboardView.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/OverviewView.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/SidebarView.swift"
+      ],
+      "tempsPath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "ForecastWarsControl" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "ForecastWarsControl",
+      "-package-name",
+      "forecastwarscontrol",
+      "-c",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/ModelRouter.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/OllamaClient.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/OpenAIClient.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/AppState.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/FWColors.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/ForecastWarsControlApp.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateOrchestrator.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebatePrompts.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateRunner.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Agent.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Debate.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Message.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Prediction.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/User.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/HermesClient.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/SupabaseClient.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/AgentAvatar.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/GlassCard.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/LiveBadge.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/MessageBubble.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentsView.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/DebatesView.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/LeaderboardView.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/OverviewView.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/SidebarView.swift",
+      "-I",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j12",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "ForecastWarsControl_main",
+      "-swift-version",
+      "5",
+      "-suppress-warnings",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "forecastwarscontrol",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "ForecastWarsControl" : [
+
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl-entitlement.plist"
+    },
+    "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/ModelRouter.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/OllamaClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/AI/OpenAIClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/AppState.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/FWColors.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/ForecastWarsControlApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateOrchestrator.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebatePrompts.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateRunner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Agent.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Debate.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Message.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Prediction.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/User.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/HermesClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/SupabaseClient.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/AgentAvatar.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/GlassCard.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/LiveBadge.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/MessageBubble.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentsView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/DebatesView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/LeaderboardView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/OverviewView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/SidebarView.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/sources"
+    },
+    "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Agent.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentAvatar.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AppState.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Debate.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebateOrchestrator.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatePrompts.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebateRunner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatesView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/FWColors.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ForecastWarsControlApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/GlassCard.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/HermesClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LeaderboardView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LiveBadge.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Message.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/MessageBubble.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ModelRouter.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OllamaClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OpenAIClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OverviewView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Prediction.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SettingsView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SidebarView.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SupabaseClient.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/User.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.product/Objects.LinkFileList"
+    },
+    "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

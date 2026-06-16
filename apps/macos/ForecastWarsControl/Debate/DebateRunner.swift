@@ -91,8 +91,8 @@ class DebateRunner {
         await client.subscribeToMessages(debateRoomId: debateId) { [weak self] messages in
             guard let self = self else { return }
             
-            for message in messages {
-                await MainActor.run {
+            Task { @MainActor in
+                for message in messages {
                     self.delegate?.debateRunner(self, didGenerateMessage: message)
                 }
             }
