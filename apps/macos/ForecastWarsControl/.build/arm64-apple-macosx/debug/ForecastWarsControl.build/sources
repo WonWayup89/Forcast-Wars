@@ -6,6 +6,7 @@
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/EventBus.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/FWColors.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/App/ForecastWarsControlApp.swift
+/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Controllers/NEXController.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateEngine.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateOrchestrator.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebatePrompts.swift
@@ -16,6 +17,7 @@
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/AgentRegistry.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Debate.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Message.swift
+/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/NEXGoal.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Prediction.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/User.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/AnthropicClient.swift
@@ -29,6 +31,9 @@
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Networking/SupabaseClient.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Persistence/LocalDatabase.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Persistence/SupabaseSync.swift
+/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Utils/DesignOverlayView.swift
+/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Utils/DesignTokenExtractor.swift
+/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Utils/PixelPerfectGuide.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/AgentAvatar.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/DebateControlsView.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/GlassCard.swift
@@ -39,6 +44,7 @@
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/GlowModifier.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/HERMESCorePremium.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/LiveDebateFeedPanel.swift
+/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/NEXGoalsPanel.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/PremiumTopBar.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/StarfieldBackground.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/SystemMetricsPanel.swift
@@ -48,5 +54,6 @@
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/ConstellationView.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/DebatesView.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/LeaderboardView.swift
+/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/NEXView.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/OverviewView.swift
 /Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift

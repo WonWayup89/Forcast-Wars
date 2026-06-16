@@ -58,6 +58,13 @@
     "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ForecastWarsControlApp.swiftdeps",
     "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ForecastWarsControlApp.dia"
   },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Controllers/NEXController.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXController.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXController.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXController~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXController.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXController.dia"
+  },
   "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Debate/DebateEngine.swift": {
     "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebateEngine.d",
     "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebateEngine.swift.o",
@@ -127,6 +134,13 @@
     "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Message~partial.swiftmodule",
     "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Message.swiftdeps",
     "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Message.dia"
+  },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/NEXGoal.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoal.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoal.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoal~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoal.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoal.dia"
   },
   "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Models/Prediction.swift": {
     "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/Prediction.d",
@@ -219,6 +233,27 @@
     "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SupabaseSync.swiftdeps",
     "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SupabaseSync.dia"
   },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Utils/DesignOverlayView.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignOverlayView.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignOverlayView.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignOverlayView~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignOverlayView.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignOverlayView.dia"
+  },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Utils/DesignTokenExtractor.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignTokenExtractor.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignTokenExtractor.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignTokenExtractor~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignTokenExtractor.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DesignTokenExtractor.dia"
+  },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Utils/PixelPerfectGuide.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/PixelPerfectGuide.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/PixelPerfectGuide.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/PixelPerfectGuide~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/PixelPerfectGuide.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/PixelPerfectGuide.dia"
+  },
   "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/AgentAvatar.swift": {
     "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentAvatar.d",
     "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentAvatar.swift.o",
@@ -289,6 +324,13 @@
     "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LiveDebateFeedPanel.swiftdeps",
     "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LiveDebateFeedPanel.dia"
   },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/NEXGoalsPanel.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoalsPanel.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoalsPanel.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoalsPanel~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoalsPanel.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXGoalsPanel.dia"
+  },
   "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/Premium/PremiumTopBar.swift": {
     "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/PremiumTopBar.d",
     "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/PremiumTopBar.swift.o",
@@ -351,6 +393,13 @@
     "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LeaderboardView~partial.swiftmodule",
     "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LeaderboardView.swiftdeps",
     "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LeaderboardView.dia"
+  },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/NEXView.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXView.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXView.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXView~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXView.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/NEXView.dia"
   },
   "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/OverviewView.swift": {
     "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OverviewView.d",

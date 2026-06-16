@@ -8,7 +8,7 @@ struct ForecastWarsControlApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(appState)
-                .frame(minWidth: 1200, minHeight: 800)
+                .frame(minWidth: 1500, minHeight: 950)
         }
         .windowStyle(.hiddenTitleBar)
         .windowResizability(.contentSize)

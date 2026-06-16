@@ -121,6 +121,7 @@ class AppState: ObservableObject {
     @Published var localDatabase: LocalDatabase
     @Published var eventBus: EventBus
     @Published var supabaseSync: SupabaseSync
+    @Published var nexController: NEXController
     
     init() {
         self.supabaseClient = SupabaseClient()
@@ -142,6 +143,7 @@ class AppState: ObservableObject {
             database: db
         )
         self.supabaseSync = SupabaseSync.shared
+        self.nexController = NEXController(eventBus: eb, database: db)
         
         setupInitialData()
         setupSupabaseConfiguration()

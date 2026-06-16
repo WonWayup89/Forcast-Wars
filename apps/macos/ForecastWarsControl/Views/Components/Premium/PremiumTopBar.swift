@@ -277,9 +277,6 @@ struct PremiumSidebar: View {
                 selectedTab = "Debates"
             }
             
-            // Launch Debate button
-            LaunchDebateButton(action: onLaunchDebate)
-            
             SidebarItemPremium(
                 icon: "person.3",
                 title: "Agents",
@@ -311,6 +308,17 @@ struct PremiumSidebar: View {
                 badgeCount: nil
             ) {
                 selectedTab = "Missions"
+            }
+            
+            SidebarItemPremium(
+                icon: "cpu",
+                title: "NEX",
+                subtitle: "Goals & Governance",
+                isActive: selectedTab == "NEX",
+                accentColor: .purple,
+                badgeCount: nil
+            ) {
+                selectedTab = "NEX"
             }
             
             SidebarItemPremium(
@@ -352,7 +360,7 @@ struct PremiumSidebar: View {
             AgentOSStatusCard()
         }
         .padding(10)
-        .frame(width: 190)
+        .frame(width: 202)
         .background(
             RoundedRectangle(cornerRadius: 16)
                 .fill(Color.black.opacity(0.42))
