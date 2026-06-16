@@ -24,6 +24,7 @@ struct SupabaseDebateMessageInsert: Encodable {
 
 class SupabaseClient {
     static let defaultURL = "https://kowzjzizubqsdnajsubd.supabase.co"
+    static let defaultAnonKey = "sb_publishable_fjGn8wRbPspQ8VwXXpkd4g_bUn02KZ0"
     
     let url: String
     let anonKey: String
@@ -46,7 +47,7 @@ class SupabaseClient {
             ?? environment["SUPABASE_ANON_KEY"]
             ?? environment["SUPABASE_PUBLISHABLE_KEY"]
             ?? userDefaults.string(forKey: "supabase_key")
-            ?? ""
+            ?? Self.defaultAnonKey
     }
     
     private func makeRequest(endpoint: String) throws -> URLRequest {
