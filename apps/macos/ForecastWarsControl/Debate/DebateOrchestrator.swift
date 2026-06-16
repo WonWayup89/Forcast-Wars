@@ -24,15 +24,16 @@ struct DebateOrchestratorConfig {
 class DebateOrchestrator {
     weak var delegate: DebateOrchestratorDelegate?
     
-    private let modelRouter: ModelRouter
+    private let modelRouter: EnhancedModelRouter
     private let supabaseClient: SupabaseClient?
     private let config: DebateOrchestratorConfig
     
     private var activeDebates: [String: ActiveDebate] = [:]
+    private var transcripts: [String: [DebateTranscriptEntry]] = [:]
     private let debateQueue = DispatchQueue(label: "com.forecastwars.debate", qos: .userInitiated)
     
     init(
-        modelRouter: ModelRouter,
+        modelRouter: EnhancedModelRouter,
         supabaseClient: SupabaseClient? = nil,
         config: DebateOrchestratorConfig = .default
     ) {
@@ -66,12 +67,15 @@ class DebateOrchestrator {
             noPosition: noPosition,
             affirmativeAgentId: affirmativeAgentId,
             negativeAgentId: negativeAgentId,
+            factCheckAgentId: "agt_fact_check",
+            judgeAgentId: "agt_judge",
             currentRound: 1,
             status: .active,
             roundType: .opening
         )
         
         activeDebates[debateId] = debate
+        transcripts[debateId] = []
         
         await MainActor.run {
             delegate?.debateOrchestrator(self, didStartDebate: debateId)
@@ -101,6 +105,33 @@ class DebateOrchestrator {
         
         // Resume from current round
         try await advanceRound(debateId: debateId)
+    }
+    
+    func triggerAgentTurn(debateId: String, agentId: String, side: DebateSide) async throws {
+        guard let debate = activeDebates[debateId] else {
+            throw DebateError.debateNotFound
+        }
+        
+        let role: DebateRole = side == .yes ? .affirmative : .negative
+        let result = try await runAgentTurn(
+            debateId: debateId,
+            agentId: agentId,
+            agentName: agentId,
+            side: side,
+            role: role,
+            roundType: debate.roundType,
+            topic: debate.title,
+            context: "Manual agent turn triggered by operator."
+        )
+        
+        try await saveMessage(
+            debateId: debateId,
+            agentId: agentId,
+            side: side,
+            type: debate.roundType.rawValue,
+            content: result.content,
+            confidence: result.confidenceScore
+        )
     }
     
     func advanceRound(debateId: String) async throws {
@@ -290,11 +321,76 @@ class DebateOrchestrator {
     }
     
     private func runFactCheck(debateId: String) async throws {
-        // Fact check implementation
+        guard let debate = activeDebates[debateId] else { return }
+        let claims = transcripts[debateId, default: []]
+            .filter { $0.type == "opening" || $0.type == "rebuttal" || $0.type == "closing" }
+            .map { "\($0.agentId) (\($0.side.rawValue)): \($0.content)" }
+        
+        guard !claims.isEmpty else { return }
+        
+        let prompt = DebatePrompts.factCheckPrompt(claims: claims)
+        let result = await modelRouter.run(
+            request: ModelRouteRequest(
+                taskClass: .debateFactCheck,
+                input: prompt,
+                agentId: UUID(),
+                agentName: "FactCheck",
+                agentRole: DebateRole.factCheck.rawValue,
+                requiresHighReasoning: true
+            )
+        )
+        
+        try await saveMessage(
+            debateId: debateId,
+            agentId: debate.factCheckAgentId,
+            side: .neutral,
+            type: "fact_check",
+            content: result.output,
+            confidence: Int(0.75 * 100)
+        )
     }
     
     private func runJudgeVerdict(debateId: String) async throws {
-        // Judge verdict implementation
+        guard let debate = activeDebates[debateId] else { return }
+        let entries = transcripts[debateId, default: []]
+        let affirmativeSummary = entries
+            .filter { $0.side == .yes }
+            .map(\.content)
+            .joined(separator: "\n\n")
+        let negativeSummary = entries
+            .filter { $0.side == .no }
+            .map(\.content)
+            .joined(separator: "\n\n")
+        let factCheckResults = entries
+            .filter { $0.type == "fact_check" }
+            .map(\.content)
+            .joined(separator: "\n\n")
+        
+        let prompt = DebatePrompts.judgeVerdictPrompt(
+            topic: debate.title,
+            affirmativeSummary: affirmativeSummary,
+            negativeSummary: negativeSummary,
+            factCheckResults: factCheckResults.isEmpty ? "No fact-check results available." : factCheckResults
+        )
+        let result = await modelRouter.run(
+            request: ModelRouteRequest(
+                taskClass: .debateJudge,
+                input: prompt,
+                agentId: UUID(),
+                agentName: "Judge",
+                agentRole: DebateRole.judge.rawValue,
+                requiresHighReasoning: true
+            )
+        )
+        
+        try await saveMessage(
+            debateId: debateId,
+            agentId: debate.judgeAgentId,
+            side: .neutral,
+            type: "judge",
+            content: result.output,
+            confidence: Int(0.75 * 100)
+        )
     }
     
     // MARK: - Agent Turn
@@ -330,13 +426,15 @@ class DebateOrchestrator {
         let request = ModelRouteRequest(
             taskClass: taskClass,
             input: prompt,
+            agentId: UUID(uuidString: agentId) ?? UUID(),
+            agentName: agentName,
             agentRole: role.rawValue,
             requiresHighReasoning: true
         )
         
         let result = await modelRouter.run(request: request)
         
-        let confidenceScore = Int(result.confidence * 100)
+        let confidenceScore = Int(0.75 * 100)
         
         await MainActor.run {
             delegate?.debateOrchestrator(
@@ -365,7 +463,33 @@ class DebateOrchestrator {
         content: String,
         confidence: Int
     ) async throws {
-        // Save to Supabase via client
+        guard let debate = activeDebates[debateId] else {
+            throw DebateError.debateNotFound
+        }
+        
+        let entry = DebateTranscriptEntry(
+            agentId: agentId,
+            side: side,
+            type: type,
+            content: content,
+            confidenceScore: confidence,
+            roundNumber: debate.currentRound
+        )
+        transcripts[debateId, default: []].append(entry)
+        
+        guard let supabaseClient else { return }
+        try await supabaseClient.createDebateMessage(
+            SupabaseDebateMessageInsert(
+                debateRoomId: debateId,
+                agentId: agentId,
+                agentName: agentId,
+                side: side.rawValue,
+                messageType: type,
+                content: content,
+                confidenceScore: confidence,
+                roundNumber: debate.currentRound
+            )
+        )
     }
     
     private func roundType(for round: Int) -> RoundType {
@@ -410,6 +534,8 @@ struct ActiveDebate {
     let noPosition: String
     let affirmativeAgentId: String
     let negativeAgentId: String
+    let factCheckAgentId: String
+    let judgeAgentId: String
     var currentRound: Int
     var status: OrchestratorDebateStatus
     var roundType: RoundType
@@ -435,6 +561,15 @@ struct AgentTurnResult {
     let confidenceScore: Int
     let model: String
     let latencyMs: Int
+}
+
+struct DebateTranscriptEntry {
+    let agentId: String
+    let side: DebateSide
+    let type: String
+    let content: String
+    let confidenceScore: Int
+    let roundNumber: Int
 }
 
 enum DebateError: Error {

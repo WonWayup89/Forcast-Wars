@@ -17,52 +17,9 @@ struct ForecastWarsControlApp: App {
 
 struct ContentView: View {
     @EnvironmentObject var appState: AppState
-    @State private var selectedTab: SidebarTab = .constellation
     
     var body: some View {
-        ZStack {
-            BackgroundSpaceView()
-            
-            switch selectedTab {
-            case .constellation:
-                AgentConstellationDashboard()
-            default:
-                // For other tabs, show placeholder with sidebar
-                HStack(spacing: 0) {
-                    NewSidebarView(selectedTab: $selectedTab)
-                        .frame(width: 220)
-                    
-                    VStack(spacing: 0) {
-                        TopBarView()
-                        
-                        ZStack {
-                            switch selectedTab {
-                            case .debates:
-                                DebatesView()
-                            case .agents:
-                                AgentsView()
-                            case .memory:
-                                MemoryView()
-                            case .missions:
-                                MissionsView()
-                            case .vault:
-                                VaultView()
-                            case .analytics:
-                                AnalyticsView()
-                            case .settings:
-                                SettingsView()
-                            default:
-                                AgentConstellationDashboard()
-                            }
-                        }
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        
-                        BottomBarView()
-                            .frame(height: 180)
-                    }
-                }
-            }
-        }
+        AgentConstellationDashboardPremium()
     }
 }
 
@@ -516,32 +473,144 @@ struct BottomPanel<Content: View>: View {
     }
 }
 
-// MARK: - Placeholder Views
+// MARK: - Secondary Pages
 
 struct MemoryView: View {
+    @EnvironmentObject var appState: AppState
+    
     var body: some View {
-        Text("Memory - Knowledge Core")
-            .foregroundColor(FWColors.textMuted)
+        DashboardPage(title: "Memory", subtitle: "Recent system knowledge and debate events") {
+            LazyVStack(spacing: 12) {
+                ForEach(appState.systemEvents) { event in
+                    GlassCard(padding: 14, cornerRadius: 10) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "brain.head.profile")
+                                .foregroundColor(FWColors.blue)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(event.text)
+                                    .foregroundColor(FWColors.textPrimary)
+                                Text(event.time)
+                                    .font(.caption)
+                                    .foregroundColor(FWColors.textMuted)
+                            }
+                            Spacer()
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
 struct MissionsView: View {
+    @EnvironmentObject var appState: AppState
+    
     var body: some View {
-        Text("Missions - Active Tasks")
-            .foregroundColor(FWColors.textMuted)
+        DashboardPage(title: "Missions", subtitle: "Active agent work queue") {
+            LazyVStack(spacing: 12) {
+                ForEach(appState.activeTasks) { task in
+                    GlassCard(padding: 16, cornerRadius: 10) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            HStack {
+                                Text(task.name)
+                                    .font(.headline)
+                                    .foregroundColor(FWColors.textPrimary)
+                                Spacer()
+                                Text("\(Int(task.progress * 100))%")
+                                    .font(.caption.bold())
+                                    .foregroundColor(task.color)
+                            }
+                            Text(task.detail)
+                                .font(.caption)
+                                .foregroundColor(FWColors.textMuted)
+                            ProgressView(value: task.progress)
+                                .tint(task.color)
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
 struct VaultView: View {
     var body: some View {
-        Text("Vault - Secure Storage")
-            .foregroundColor(FWColors.textMuted)
+        DashboardPage(title: "Vault", subtitle: "Credential and secure storage status") {
+            GlassCard(padding: 18, cornerRadius: 10) {
+                VStack(alignment: .leading, spacing: 12) {
+                    Label("Environment-backed secrets", systemImage: "key.fill")
+                        .foregroundColor(FWColors.gold)
+                    Text("Supabase and provider keys are read from process environment unless entered in Settings for the current session.")
+                        .foregroundColor(FWColors.textMuted)
+                    Label("No local keychain persistence is configured yet", systemImage: "lock.shield")
+                        .foregroundColor(FWColors.warning)
+                }
+            }
+        }
     }
 }
 
 struct AnalyticsView: View {
+    @EnvironmentObject var appState: AppState
+    
     var body: some View {
-        Text("Analytics - System Insights")
-            .foregroundColor(FWColors.textMuted)
+        DashboardPage(title: "Analytics", subtitle: "Live throughput and reliability") {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 14) {
+                AnalyticsTile(title: "Messages / min", value: "\(appState.messagesPerMinute)", color: FWColors.cyan)
+                AnalyticsTile(title: "Tokens / min", value: appState.tokensPerMinute, color: FWColors.violet)
+                AnalyticsTile(title: "Cost / min", value: appState.costPerMinute, color: FWColors.gold)
+                AnalyticsTile(title: "Success Rate", value: appState.successRate, color: FWColors.success)
+            }
+        }
+    }
+}
+
+struct DashboardPage<Content: View>: View {
+    let title: String
+    let subtitle: String
+    let content: Content
+    
+    init(title: String, subtitle: String, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.subtitle = subtitle
+        self.content = content()
+    }
+    
+    var body: some View {
+        ScrollView(.vertical, showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.system(size: 28, weight: .bold))
+                        .foregroundColor(FWColors.textPrimary)
+                    Text(subtitle)
+                        .font(.system(size: 14))
+                        .foregroundColor(FWColors.textMuted)
+                }
+                content
+            }
+            .padding(24)
+        }
+        .background(FWColors.backgroundGradient)
+    }
+}
+
+struct AnalyticsTile: View {
+    let title: String
+    let value: String
+    let color: Color
+    
+    var body: some View {
+        GlassCard(padding: 18, cornerRadius: 10) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(value)
+                    .font(.system(size: 28, weight: .bold))
+                    .foregroundColor(color)
+                Text(title)
+                    .font(.caption)
+                    .foregroundColor(FWColors.textMuted)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }

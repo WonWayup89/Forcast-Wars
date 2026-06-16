@@ -38,7 +38,7 @@ struct OverviewView: View {
                 
                 Spacer()
                 
-                if appState.isConnectedToHermes {
+                if appState.isAgentOSRunning {
                     LiveBadge(size: .large)
                 }
             }

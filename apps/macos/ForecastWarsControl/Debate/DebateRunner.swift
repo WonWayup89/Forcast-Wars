@@ -65,7 +65,13 @@ class DebateRunner {
     }
     
     func triggerAgentTurn(debateId: String, agentId: String, side: DebateSide) async {
-        // Trigger a specific agent turn outside normal flow
+        do {
+            try await orchestrator.triggerAgentTurn(debateId: debateId, agentId: agentId, side: side)
+        } catch {
+            await MainActor.run {
+                delegate?.debateRunner(self, didEncounterError: error)
+            }
+        }
     }
     
     func pauseDebate(debateId: String) {

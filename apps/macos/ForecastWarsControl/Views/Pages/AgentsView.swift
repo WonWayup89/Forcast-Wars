@@ -3,7 +3,8 @@ import SwiftUI
 struct AgentsView: View {
     @EnvironmentObject var appState: AppState
     @State private var selectedAgent: Agent?
-    
+    @State private var showCreateAgent = false
+
     var body: some View {
         Group {
             if let agent = selectedAgent {
@@ -11,6 +12,9 @@ struct AgentsView: View {
             } else {
                 agentsListView
             }
+        }
+        .sheet(isPresented: $showCreateAgent) {
+            CreateAgentView()
         }
     }
     
@@ -40,14 +44,14 @@ struct AgentsView: View {
                 ], spacing: 16) {
                     AgentStatCard(
                         title: "Total Agents",
-                        value: "\(appState.agents.count)",
+                        value: "\(appState.agentRegistry.agents.count)",
                         icon: "person.3.fill",
                         color: FWColors.cyan
                     )
                     
                     AgentStatCard(
-                        title: "Online Now",
-                        value: "\(appState.agents.filter { $0.status == .online }.count)",
+                        title: "Active Now",
+                        value: "\(appState.agentRegistry.agents.filter { $0.isActive }.count)",
                         icon: "checkmark.circle.fill",
                         color: FWColors.success
                     )
@@ -305,6 +309,23 @@ struct StatItem: View {
                 .font(.system(size: 12))
                 .foregroundColor(FWColors.textMuted)
         }
+    }
+}
+
+struct CreateAgentView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 24) {
+            Text("Create Agent")
+                .font(.system(size: 24, weight: .bold))
+                .foregroundColor(FWColors.textPrimary)
+            Text("Agent creation coming soon")
+                .foregroundColor(FWColors.textMuted)
+            Button("Close") { dismiss() }
+        }
+        .padding(40)
+        .background(FWColors.glassBackground)
     }
 }
 

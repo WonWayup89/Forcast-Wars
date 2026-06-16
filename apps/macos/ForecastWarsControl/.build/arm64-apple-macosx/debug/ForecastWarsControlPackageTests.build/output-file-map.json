@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControlPackageTests.build/primary.swiftdeps"
+  },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControlPackageTests.derived/runner.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControlPackageTests.build/runner.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControlPackageTests.build/runner.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControlPackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControlPackageTests.build/runner.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControlPackageTests.build/runner.dia"
+  }
+}

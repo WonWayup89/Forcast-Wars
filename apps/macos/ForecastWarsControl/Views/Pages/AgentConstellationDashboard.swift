@@ -37,6 +37,12 @@ struct AgentConstellationDashboard: View {
     @EnvironmentObject var appState: AppState
     @State private var pulse = false
     @State private var selectedCluster: String? = nil
+    @State private var searchText = ""
+    @State private var selectedTab = "Constellation"
+    @State private var showingAgentDetail: String? = nil
+    @State private var showingDebateDetail: String? = nil
+    @State private var showingTaskDetail: ActiveTask? = nil
+    @State private var showLaunchDebate = false
     
     var body: some View {
         ZStack {
@@ -45,13 +51,13 @@ struct AgentConstellationDashboard: View {
             VStack(spacing: 0) {
                 topBar
                 
-                // Offline mode banner
-                if !appState.isConnectedToHermes {
+                // Agent OS status banner
+                if !appState.isAgentOSRunning {
                     HStack {
-                        Image(systemName: "wifi.slash")
-                        Text("OFFLINE MODE - Demo Data")
+                        Image(systemName: "cpu")
+                        Text("AGENT OS INITIALIZING...")
                             .font(.caption.bold())
-                        Text("(Connect to local daemon or configure backends)")
+                        Text("(Loading local components)")
                             .font(.caption)
                             .foregroundStyle(.white.opacity(0.6))
                         Spacer()
@@ -64,23 +70,12 @@ struct AgentConstellationDashboard: View {
                 HStack(spacing: 12) {
                     sidebar
                     
-                    ZStack {
-                        ConstellationMapView(
-                            pulse: $pulse,
-                            selectedCluster: $selectedCluster,
-                            agentCount: appState.agentCount,
-                            debatesLive: appState.debatesLive,
-                            isConnected: appState.isConnectedToHermes
-                        )
-                            .clipShape(RoundedRectangle(cornerRadius: 18))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 18)
-                                    .stroke(.white.opacity(0.08), lineWidth: 1)
-                            )
-                    }
-                    .frame(minWidth: 820, maxWidth: .infinity, maxHeight: .infinity)
+                    mainContent
+                        .frame(minWidth: 820, maxWidth: .infinity, maxHeight: .infinity)
                     
-                    rightPanel
+                    if selectedTab == "Constellation" {
+                        rightPanel
+                    }
                 }
                 .padding(12)
                 
@@ -90,6 +85,9 @@ struct AgentConstellationDashboard: View {
             }
         }
         .foregroundStyle(.white)
+        .sheet(isPresented: $showLaunchDebate) {
+            LaunchDebateView()
+        }
         .onAppear {
             withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) {
                 pulse = true
@@ -125,10 +123,18 @@ extension AgentConstellationDashboard {
             
             Spacer()
             
-            StatusCard(title: "System Health", value: "\(appState.systemHealth)%", color: appState.systemHealth > 95 ? .green : .orange)
-            StatusCard(title: "Active Agents", value: "\(appState.agentCount)", color: .blue)
-            StatusCard(title: "Debates Live", value: "\(appState.debatesLive)", color: .purple)
-            StatusCard(title: "Tasks Running", value: "\(appState.tasksRunning)", color: .orange)
+            StatusCard(title: "System Health", value: "\(appState.systemHealth)%", color: appState.systemHealth > 95 ? .green : .orange) {
+                showSystemHealthDetail()
+            }
+            StatusCard(title: "Active Agents", value: "\(appState.agentCount)", color: .blue) {
+                selectedTab = "Agents"
+            }
+            StatusCard(title: "Debates Live", value: "\(appState.debatesLive)", color: .purple) {
+                selectedTab = "Debates"
+            }
+            StatusCard(title: "Tasks Running", value: "\(appState.tasksRunning)", color: .orange) {
+                showTasksOverview()
+            }
             
             HStack(spacing: 10) {
                 Circle()
@@ -154,8 +160,18 @@ extension AgentConstellationDashboard {
         HStack {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(.white.opacity(0.45))
-            Text("Search agents, topics, or tasks...")
-                .foregroundStyle(.white.opacity(0.38))
+            TextField("Search agents, topics, or tasks...", text: $searchText)
+                .textFieldStyle(.plain)
+                .foregroundStyle(.white)
+            if !searchText.isEmpty {
+                Button {
+                    searchText = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.white.opacity(0.45))
+                }
+                .buttonStyle(.plain)
+            }
             Spacer()
         }
         .padding(.horizontal, 14)
@@ -166,6 +182,76 @@ extension AgentConstellationDashboard {
             RoundedRectangle(cornerRadius: 10)
                 .stroke(.white.opacity(0.08), lineWidth: 1)
         )
+        .onSubmit {
+            performSearch()
+        }
+    }
+    
+    private func performSearch() {
+        print("Searching for: \(searchText)")
+        // Would filter agents/debates/tasks based on searchText
+        addEvent("Search performed: '\(searchText)'")
+    }
+}
+
+// MARK: - Main Content
+
+extension AgentConstellationDashboard {
+    @ViewBuilder
+    private var mainContent: some View {
+        switch selectedTab {
+        case "Constellation":
+            ConstellationMapView(
+                pulse: $pulse,
+                selectedCluster: $selectedCluster,
+                agentCount: appState.agentCount,
+                debatesLive: appState.debatesLive,
+                isConnected: appState.isAgentOSRunning
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 18))
+            .overlay(
+                RoundedRectangle(cornerRadius: 18)
+                    .stroke(.white.opacity(0.08), lineWidth: 1)
+            )
+        case "Debates":
+            DebatesView()
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+        case "Agents":
+            AgentsView()
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+        case "Memory":
+            MemoryView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(FWColors.backgroundGradient)
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+        case "Missions":
+            MissionsView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(FWColors.backgroundGradient)
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+        case "Vault":
+            VaultView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(FWColors.backgroundGradient)
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+        case "Analytics":
+            AnalyticsView()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(FWColors.backgroundGradient)
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+        case "Settings":
+            SettingsView()
+                .clipShape(RoundedRectangle(cornerRadius: 18))
+        default:
+            EmptyStateView(
+                icon: "questionmark.circle",
+                title: "Unknown Section",
+                subtitle: selectedTab
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(FWColors.backgroundGradient)
+            .clipShape(RoundedRectangle(cornerRadius: 18))
+        }
     }
 }
 
@@ -174,40 +260,87 @@ extension AgentConstellationDashboard {
 extension AgentConstellationDashboard {
     private var sidebar: some View {
         VStack(spacing: 8) {
-            SidebarItem(icon: "sparkles", title: "Constellation", subtitle: "Live Overview", active: true)
-            SidebarItem(icon: "bubble.left.and.bubble.right", title: "Debates", subtitle: "Active Wars", active: false)
-            SidebarItem(icon: "person.3", title: "Agents", subtitle: "All Agents", active: false)
-            SidebarItem(icon: "brain", title: "Memory", subtitle: "Knowledge Core", active: false)
-            SidebarItem(icon: "shield", title: "Missions", subtitle: "Active Tasks", active: false)
-            SidebarItem(icon: "lock.doc", title: "Vault", subtitle: "Secure Storage", active: false)
-            SidebarItem(icon: "chart.xyaxis.line", title: "Analytics", subtitle: "System Insights", active: false)
-            SidebarItem(icon: "gear", title: "Settings", subtitle: "Configuration", active: false)
+            SidebarItem(icon: "sparkles", title: "Constellation", subtitle: "Live Overview", active: selectedTab == "Constellation") {
+                selectedTab = "Constellation"
+            }
+            SidebarItem(icon: "bubble.left.and.bubble.right", title: "Debates", subtitle: "Active Wars", active: selectedTab == "Debates") {
+                selectedTab = "Debates"
+                showDebatesView()
+            }
+            
+            // Quick Launch Debate Button
+            Button(action: { showLaunchDebate = true }) {
+                HStack(spacing: 10) {
+                    Image(systemName: "plus.circle.fill")
+                        .font(.system(size: 16))
+                    Text("Launch Debate")
+                        .font(.system(size: 14, weight: .medium))
+                    Spacer()
+                }
+                .foregroundColor(.white)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 12)
+                .background(
+                    LinearGradient(
+                        colors: [FWColors.cyan, FWColors.violet],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 4)
+            SidebarItem(icon: "person.3", title: "Agents", subtitle: "All Agents", active: selectedTab == "Agents") {
+                selectedTab = "Agents"
+                showAgentsView()
+            }
+            SidebarItem(icon: "brain", title: "Memory", subtitle: "Knowledge Core", active: selectedTab == "Memory") {
+                selectedTab = "Memory"
+                showMemoryView()
+            }
+            SidebarItem(icon: "shield", title: "Missions", subtitle: "Active Tasks", active: selectedTab == "Missions") {
+                selectedTab = "Missions"
+                showMissionsView()
+            }
+            SidebarItem(icon: "lock.doc", title: "Vault", subtitle: "Secure Storage", active: selectedTab == "Vault") {
+                selectedTab = "Vault"
+                showVaultView()
+            }
+            SidebarItem(icon: "chart.xyaxis.line", title: "Analytics", subtitle: "System Insights", active: selectedTab == "Analytics") {
+                selectedTab = "Analytics"
+                showAnalyticsView()
+            }
+            SidebarItem(icon: "gear", title: "Settings", subtitle: "Configuration", active: selectedTab == "Settings") {
+                selectedTab = "Settings"
+                showSettingsView()
+            }
             
             Spacer()
             
             VStack(spacing: 12) {
-                Text("HERMES")
+                Text("AGENT OS")
                     .font(.headline)
                     .foregroundStyle(.cyan)
                 
                 Circle()
-                    .fill(.blue.opacity(0.2))
+                    .fill(appState.agentOSStatus.color.opacity(0.2))
                     .frame(width: 88, height: 88)
                     .overlay(
-                        Image(systemName: "brain.head.profile")
+                        Image(systemName: "cpu.fill")
                             .font(.system(size: 38))
-                            .foregroundStyle(.cyan)
+                            .foregroundStyle(appState.agentOSStatus.color)
                     )
-                    .shadow(color: .cyan.opacity(0.6), radius: 18)
+                    .shadow(color: appState.agentOSStatus.color.opacity(0.6), radius: 18)
                 
-                Text("Orchestrating \(appState.agentCount) agents across 8 constellations.")
+                Text("Running \(appState.agentCount) agents locally with \(appState.modelRouter.getAvailableProviders().count) AI providers")
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.6))
                     .multilineTextAlignment(.center)
                 
-                Text(appState.isConnectedToHermes ? "All systems nominal." : "Connecting...")
+                Text(appState.agentOSStatus.rawValue)
                     .font(.caption.bold())
-                    .foregroundStyle(appState.isConnectedToHermes ? .green : .orange)
+                    .foregroundStyle(appState.agentOSStatus.color)
             }
             .padding()
             .background(.white.opacity(0.045))
@@ -237,9 +370,14 @@ extension AgentConstellationDashboard {
                 Text("LIVE DEBATE FEED")
                     .font(.caption.bold())
                 Spacer()
-                Text("View All")
-                    .font(.caption)
-                    .foregroundStyle(.blue)
+                Button {
+                    showAllDebates()
+                } label: {
+                    Text("View All")
+                        .font(.caption)
+                        .foregroundStyle(.blue)
+                }
+                .buttonStyle(.plain)
             }
             
             ForEach(appState.liveDebates) { debate in
@@ -257,13 +395,17 @@ extension AgentConstellationDashboard {
                     }
                     
                     HStack {
-                        AgentFace(name: debate.leftAgent, color: .blue)
+                        AgentFace(name: debate.leftAgent, color: .blue) {
+                            showingAgentDetail = debate.leftAgent
+                        }
                         Spacer()
                         Text("VS")
                             .font(.caption.bold())
                             .foregroundStyle(.white.opacity(0.55))
                         Spacer()
-                        AgentFace(name: debate.rightAgent, color: .orange)
+                        AgentFace(name: debate.rightAgent, color: .orange) {
+                            showingAgentDetail = debate.rightAgent
+                        }
                     }
                     
                     HStack {
@@ -285,6 +427,7 @@ extension AgentConstellationDashboard {
                     }
                     
                     Button {
+                        showingDebateDetail = debate.roomId
                         appState.enterDebateArena(debateId: debate.roomId)
                     } label: {
                         HStack {
@@ -319,32 +462,38 @@ extension AgentConstellationDashboard {
                 .font(.caption.bold())
             
             ForEach(appState.agentMessages) { message in
-                HStack(alignment: .top, spacing: 10) {
-                    Circle()
-                        .fill(message.color.opacity(0.25))
-                        .frame(width: 28, height: 28)
-                        .overlay(
-                            Image(systemName: "bolt.horizontal")
-                                .font(.caption)
+                Button {
+                    print("Viewing conversation: \(message.from) → \(message.to)")
+                    addEvent("Viewed message from \(message.from)")
+                } label: {
+                    HStack(alignment: .top, spacing: 10) {
+                        Circle()
+                            .fill(message.color.opacity(0.25))
+                            .frame(width: 28, height: 28)
+                            .overlay(
+                                Image(systemName: "bolt.horizontal")
+                                    .font(.caption)
+                                    .foregroundStyle(message.color)
+                            )
+                        
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("\(message.from) → \(message.to)")
+                                .font(.caption.bold())
                                 .foregroundStyle(message.color)
-                        )
-                    
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("\(message.from) → \(message.to)")
-                            .font(.caption.bold())
-                            .foregroundStyle(message.color)
-                        Text(message.text)
-                            .font(.caption)
-                            .foregroundStyle(.white.opacity(0.65))
+                            Text(message.text)
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.65))
+                        }
+                        
+                        Spacer()
+                        
+                        Text("\(message.secondsAgo)s")
+                            .font(.caption2)
+                            .foregroundStyle(.white.opacity(0.35))
                     }
-                    
-                    Spacer()
-                    
-                    Text("\(message.secondsAgo)s")
-                        .font(.caption2)
-                        .foregroundStyle(.white.opacity(0.35))
+                    .padding(.vertical, 6)
                 }
-                .padding(.vertical, 6)
+                .buttonStyle(.plain)
             }
         }
         .padding()
@@ -359,15 +508,17 @@ extension AgentConstellationDashboard {
 extension AgentConstellationDashboard {
     private var bottomPanel: some View {
         HStack(spacing: 12) {
-            PanelBox(title: "ACTIVE TASKS") {
+            PanelBox(title: "ACTIVE TASKS", viewAllAction: { showAllTasks() }) {
                 VStack(spacing: 10) {
                     ForEach(appState.activeTasks) { task in
-                        TaskRow(name: task.name, detail: task.detail, progress: task.progress, color: task.color)
+                        TaskRow(name: task.name, detail: task.detail, progress: task.progress, color: task.color) {
+                            showingTaskDetail = task
+                        }
                     }
                 }
             }
             
-            PanelBox(title: "SYSTEM ACTIVITY") {
+            PanelBox(title: "SYSTEM ACTIVITY", viewAllAction: { showSystemActivity() }) {
                 VStack(alignment: .leading, spacing: 10) {
                     ActivityWave()
                         .frame(height: 84)
@@ -380,10 +531,12 @@ extension AgentConstellationDashboard {
                 }
             }
             
-            PanelBox(title: "RECENT EVENTS") {
+            PanelBox(title: "RECENT EVENTS", viewAllAction: { showAllEvents() }) {
                 VStack(alignment: .leading, spacing: 10) {
                     ForEach(appState.systemEvents) { event in
-                        EventRow(text: event.text, time: event.time)
+                        EventRow(text: event.text, time: event.time) {
+                            showEventDetail(event)
+                        }
                     }
                 }
             }
@@ -574,19 +727,36 @@ struct StatusCard: View {
     let title: String
     let value: String
     let color: Color
+    let action: () -> Void
+    @State private var isHovered = false
+    
+    init(title: String, value: String, color: Color, action: @escaping () -> Void = {}) {
+        self.title = title
+        self.value = value
+        self.color = color
+        self.action = action
+    }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title)
-                .font(.caption2)
-                .foregroundStyle(color)
-            Text(value)
-                .font(.headline.bold())
-                .foregroundStyle(color)
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.caption2)
+                    .foregroundStyle(color)
+                Text(value)
+                    .font(.headline.bold())
+                    .foregroundStyle(color)
+            }
+            .frame(width: 112, height: 46)
+            .background(isHovered ? .white.opacity(0.08) : .white.opacity(0.045))
+            .clipShape(RoundedRectangle(cornerRadius: 10))
         }
-        .frame(width: 112, height: 46)
-        .background(.white.opacity(0.045))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .buttonStyle(.plain)
+        .onHover { hovering in
+            withAnimation(.easeInOut(duration: 0.15)) {
+                isHovered = hovering
+            }
+        }
     }
 }
 
@@ -595,49 +765,84 @@ struct SidebarItem: View {
     let title: String
     let subtitle: String
     let active: Bool
+    let action: () -> Void
+    @State private var isHovered = false
+    
+    init(icon: String, title: String, subtitle: String, active: Bool, action: @escaping () -> Void = {}) {
+        self.icon = icon
+        self.title = title
+        self.subtitle = subtitle
+        self.active = active
+        self.action = action
+    }
     
     var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: icon)
-                .frame(width: 28, height: 28)
-                .background(active ? .blue.opacity(0.25) : .white.opacity(0.06))
-                .clipShape(Circle())
-            
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.subheadline.bold())
-                Text(subtitle)
-                    .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.45))
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .frame(width: 28, height: 28)
+                    .background(active ? .blue.opacity(0.25) : (isHovered ? .white.opacity(0.1) : .white.opacity(0.06)))
+                    .clipShape(Circle())
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.subheadline.bold())
+                    Text(subtitle)
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.45))
+                }
+                
+                Spacer()
             }
-            
-            Spacer()
+            .padding(10)
+            .background(active ? .blue.opacity(0.22) : (isHovered ? .white.opacity(0.05) : .clear))
+            .clipShape(RoundedRectangle(cornerRadius: 12))
         }
-        .padding(10)
-        .background(active ? .blue.opacity(0.22) : .clear)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .buttonStyle(.plain)
+        .onHover { hovering in
+            withAnimation(.easeInOut(duration: 0.15)) {
+                isHovered = hovering
+            }
+        }
     }
 }
 
 struct AgentFace: View {
     let name: String
     let color: Color
+    let action: () -> Void
+    @State private var isHovered = false
+    
+    init(name: String, color: Color, action: @escaping () -> Void = {}) {
+        self.name = name
+        self.color = color
+        self.action = action
+    }
     
     var body: some View {
-        VStack(spacing: 6) {
-            Circle()
-                .fill(color.opacity(0.25))
-                .frame(width: 62, height: 62)
-                .overlay(
-                    Image(systemName: "person.crop.circle.badge.checkmark")
-                        .font(.system(size: 28))
-                        .foregroundStyle(color)
-                )
-                .shadow(color: color.opacity(0.5), radius: 12)
-            
-            Text(name)
-                .font(.caption.bold())
-                .foregroundStyle(color)
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Circle()
+                    .fill(color.opacity(0.25))
+                    .frame(width: 62, height: 62)
+                    .overlay(
+                        Image(systemName: "person.crop.circle.badge.checkmark")
+                            .font(.system(size: 28))
+                            .foregroundStyle(color)
+                    )
+                    .shadow(color: color.opacity(0.5), radius: isHovered ? 18 : 12)
+                    .scaleEffect(isHovered ? 1.05 : 1.0)
+                
+                Text(name)
+                    .font(.caption.bold())
+                    .foregroundStyle(color)
+            }
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering in
+            withAnimation(.easeInOut(duration: 0.15)) {
+                isHovered = hovering
+            }
         }
     }
 }
@@ -645,6 +850,14 @@ struct AgentFace: View {
 struct PanelBox<Content: View>: View {
     let title: String
     @ViewBuilder let content: Content
+    let viewAllAction: () -> Void
+    @State private var isHovered = false
+    
+    init(title: String, viewAllAction: @escaping () -> Void = {}, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.viewAllAction = viewAllAction
+        self.content = content()
+    }
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -652,9 +865,17 @@ struct PanelBox<Content: View>: View {
                 Text(title)
                     .font(.caption.bold())
                 Spacer()
-                Text("View All")
-                    .font(.caption2)
-                    .foregroundStyle(.blue)
+                Button(action: viewAllAction) {
+                    Text("View All")
+                        .font(.caption2)
+                        .foregroundStyle(isHovered ? .cyan : .blue)
+                }
+                .buttonStyle(.plain)
+                .onHover { hovering in
+                    withAnimation(.easeInOut(duration: 0.15)) {
+                        isHovered = hovering
+                    }
+                }
             }
             
             content
@@ -673,27 +894,48 @@ struct TaskRow: View {
     let detail: String
     let progress: Double
     let color: Color
+    let action: () -> Void
+    @State private var isHovered = false
+    
+    init(name: String, detail: String, progress: Double, color: Color, action: @escaping () -> Void = {}) {
+        self.name = name
+        self.detail = detail
+        self.progress = progress
+        self.color = color
+        self.action = action
+    }
     
     var body: some View {
-        HStack {
-            Circle()
-                .fill(color.opacity(0.22))
-                .frame(width: 26, height: 26)
-                .overlay(Image(systemName: "bolt.fill").font(.caption2).foregroundStyle(color))
-            
-            VStack(alignment: .leading, spacing: 3) {
-                Text(name)
-                    .font(.caption)
-                Text(detail)
-                    .font(.caption2)
-                    .foregroundStyle(.white.opacity(0.45))
+        Button(action: action) {
+            HStack {
+                Circle()
+                    .fill(color.opacity(0.22))
+                    .frame(width: 26, height: 26)
+                    .overlay(Image(systemName: "bolt.fill").font(.caption2).foregroundStyle(color))
+                
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(name)
+                        .font(.caption)
+                        .foregroundStyle(isHovered ? .white : .white.opacity(0.9))
+                    Text(detail)
+                        .font(.caption2)
+                        .foregroundStyle(.white.opacity(0.45))
+                }
+                
+                Spacer()
+                
+                ProgressView(value: progress)
+                    .tint(color)
+                    .frame(width: 70)
             }
-            
-            Spacer()
-            
-            ProgressView(value: progress)
-                .tint(color)
-                .frame(width: 70)
+            .background(isHovered ? .white.opacity(0.05) : .clear)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering in
+            withAnimation(.easeInOut(duration: 0.15)) {
+                isHovered = hovering
+            }
         }
     }
 }
@@ -718,17 +960,36 @@ struct MetricMini: View {
 struct EventRow: View {
     let text: String
     let time: String
+    let action: () -> Void
+    @State private var isHovered = false
+    
+    init(text: String, time: String, action: @escaping () -> Void = {}) {
+        self.text = text
+        self.time = time
+        self.action = action
+    }
     
     var body: some View {
-        HStack {
-            Image(systemName: "checkmark.seal")
-                .foregroundStyle(.green)
-            Text(text)
-                .font(.caption)
-            Spacer()
-            Text(time)
-                .font(.caption2)
-                .foregroundStyle(.white.opacity(0.4))
+        Button(action: action) {
+            HStack {
+                Image(systemName: "checkmark.seal")
+                    .foregroundStyle(.green)
+                Text(text)
+                    .font(.caption)
+                    .foregroundStyle(isHovered ? .white : .white.opacity(0.9))
+                Spacer()
+                Text(time)
+                    .font(.caption2)
+                    .foregroundStyle(.white.opacity(0.4))
+            }
+            .background(isHovered ? .white.opacity(0.05) : .clear)
+            .clipShape(RoundedRectangle(cornerRadius: 6))
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering in
+            withAnimation(.easeInOut(duration: 0.15)) {
+                isHovered = hovering
+            }
         }
     }
 }
@@ -783,9 +1044,83 @@ struct BackgroundSpaceView: View {
     }
 }
 
+// MARK: - Navigation Helper Methods
+
+extension AgentConstellationDashboard {
+    private func showSystemHealthDetail() {
+        addEvent("Viewed System Health details")
+    }
+    
+    private func showTasksOverview() {
+        selectedTab = "Missions"
+        addEvent("Viewed Tasks Overview")
+    }
+    
+    private func showAllTasks() {
+        selectedTab = "Missions"
+        addEvent("Viewed All Tasks")
+    }
+    
+    private func showSystemActivity() {
+        selectedTab = "Analytics"
+        addEvent("Viewed System Activity")
+    }
+    
+    private func showAllEvents() {
+        addEvent("Viewed All Events")
+    }
+    
+    private func showEventDetail(_ event: SystemEvent) {
+        addEvent("Viewed event: \(event.text)")
+    }
+    
+    private func showAllDebates() {
+        selectedTab = "Debates"
+        addEvent("Viewed All Debates")
+    }
+    
+    private func showDebatesView() {
+        addEvent("Navigated to Debates")
+    }
+    
+    private func showAgentsView() {
+        addEvent("Navigated to Agents")
+    }
+    
+    private func showMemoryView() {
+        addEvent("Navigated to Memory")
+    }
+    
+    private func showMissionsView() {
+        addEvent("Navigated to Missions")
+    }
+    
+    private func showVaultView() {
+        addEvent("Navigated to Vault")
+    }
+    
+    private func showAnalyticsView() {
+        addEvent("Navigated to Analytics")
+    }
+    
+    private func showSettingsView() {
+        addEvent("Navigated to Settings")
+    }
+    
+    private func addEvent(_ text: String) {
+        Task { @MainActor in
+            appState.systemEvents.insert(SystemEvent(text: text, time: "now"), at: 0)
+            if appState.systemEvents.count > 10 {
+                appState.systemEvents.removeLast()
+            }
+        }
+    }
+}
+
 // MARK: - Preview
 
 #Preview {
     AgentConstellationDashboard()
         .frame(width: 1600, height: 1000)
+        .environmentObject(AppState())
 }

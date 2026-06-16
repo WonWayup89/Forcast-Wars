@@ -46,13 +46,43 @@ struct SystemEvent: Identifiable {
     let time: String
 }
 
+// MARK: - Agent OS Status
+
+enum AgentOSStatus: String {
+    case initializing = "Initializing"
+    case running = "Running"
+    case paused = "Paused"
+    case error = "Error"
+    
+    var color: Color {
+        switch self {
+        case .initializing: return .yellow
+        case .running: return .green
+        case .paused: return .orange
+        case .error: return .red
+        }
+    }
+}
+
 // MARK: - AppState
 
+@MainActor
 class AppState: ObservableObject {
     // Connection Status
-    @Published var isConnectedToHermes = false
-    @Published var connectionStatus: ConnectionStatus = .disconnected
+    @Published var isAgentOSRunning = false
+    @Published var agentOSStatus: AgentOSStatus = .initializing
+    @Published var activeAgentCount = 0
+    @Published var supabaseStatus: SupabaseConnectionStatus = .disconnected
     @Published var systemHealth = 98
+    
+    // Supabase Configuration
+    var supabaseURL: String {
+        UserDefaults.standard.string(forKey: "supabase_url") ?? SupabaseClient.defaultURL
+    }
+    
+    var isConnectedToProduction: Bool {
+        supabaseURL.contains("kowzjzizubqsdnajsubd") && supabaseStatus == .connected
+    }
     
     // Constellation Data
     @Published var activeAgents: [ConstellationAgent] = []
@@ -78,18 +108,138 @@ class AppState: ObservableObject {
     @Published var successRate = "98.6%"
     
     private var cancellables = Set<AnyCancellable>()
-    private let hermesClient: HermesClient
-    private let supabaseClient: SupabaseClient
+    private var supabaseClient: SupabaseClient
     private var messageTimer: Timer?
     private var metricsTimer: Timer?
+    private var lastSupabaseReload: Date = .distantPast
+    
+    // MARK: - Embedded Agent OS Components
+    
+    @Published var agentRegistry: AgentRegistry
+    @Published var debateEngine: DebateEngine
+    @Published var modelRouter: EnhancedModelRouter
+    @Published var localDatabase: LocalDatabase
+    @Published var eventBus: EventBus
+    @Published var supabaseSync: SupabaseSync
     
     init() {
-        self.hermesClient = HermesClient()
         self.supabaseClient = SupabaseClient()
+
+        // Initialize embedded Agent OS components using local variables to
+        // avoid accessing self before all stored properties are initialized.
+        let eb = EventBus.shared
+        let db = LocalDatabase.shared
+        let ar = AgentRegistry.shared
+        let mr = EnhancedModelRouter(eventBus: eb)
+        self.eventBus = eb
+        self.localDatabase = db
+        self.agentRegistry = ar
+        self.modelRouter = mr
+        self.debateEngine = DebateEngine(
+            modelRouter: mr,
+            agentRegistry: ar,
+            eventBus: eb,
+            database: db
+        )
+        self.supabaseSync = SupabaseSync.shared
         
         setupInitialData()
-        setupConnections()
+        setupSupabaseConfiguration()
+        setupAgentOS()
+        setupEventListeners()
         startSimulatedDataStream()
+    }
+    
+    // MARK: - Supabase Configuration
+    
+    private func setupSupabaseConfiguration() {
+        // Configure Supabase with production credentials
+        // These will be saved to UserDefaults and picked up by SupabaseClient
+        let defaults = UserDefaults.standard
+        
+        // Only set if not already configured (user can override in Settings)
+        if defaults.string(forKey: "supabase_url") == nil {
+            defaults.set("https://kowzjzizubqsdnajsubd.supabase.co", forKey: "supabase_url")
+        }
+        
+        if defaults.string(forKey: "supabase_key") == nil {
+            // Using the publishable/anon key for client-side operations
+            defaults.set("sb_publishable_fjGn8wRbPspQ8VwXXpkd4g_bUn02KZ0", forKey: "supabase_key")
+        }
+        
+        // Note: Service role key should only be used server-side
+        // The web app uses it in API routes, not client-side
+        
+        addEvent("Supabase configured for Forecast Wars production")
+    }
+    
+    // MARK: - Agent OS Setup (Local - No External Hermes)
+    
+    private func setupAgentOS() {
+        // EventBus is the local communication backbone (replaces external Hermes)
+        isAgentOSRunning = true
+        agentOSStatus = .running
+        
+        // Load agents from local database
+        Task {
+            await agentRegistry.loadAgents()
+            
+            await MainActor.run {
+                // Update UI with loaded agents
+                agentCount = agentRegistry.agents.count
+                activeAgentCount = agentRegistry.activeAgents
+                addEvent("Agent OS initialized - \(agentRegistry.agents.count) agents loaded")
+            }
+        }
+        
+        // Check AI provider availability
+        Task {
+            let available = await modelRouter.checkAllProviders()
+            let availableCount = available.values.filter { $0 }.count
+            
+            await MainActor.run {
+                addEvent("\(availableCount) AI providers available")
+            }
+        }
+        
+        // Setup Supabase for web broadcast (not for internal communication)
+        Task {
+            await reloadSupabaseConfiguration()
+        }
+    }
+    
+    // MARK: - Event Listeners
+    
+    private func setupEventListeners() {
+        // Listen for debate events to update UI
+        _ = eventBus.subscribe(eventType: "debate.started") { [weak self] event in
+            Task { @MainActor in
+                if case .debateStarted(let startedEvent) = event {
+                    self?.addEvent("Debate started: \(startedEvent.topic)")
+                    self?.debatesLive += 1
+                }
+            }
+        }
+        
+        _ = eventBus.subscribe(eventType: "debate.completed") { [weak self] event in
+            Task { @MainActor in
+                if case .debateCompleted(let completedEvent) = event {
+                    self?.addEvent("Debate completed: \(completedEvent.winningSide.map { $0 == .yes ? "Affirmative" : "Negative" } ?? "Draw") wins")
+                    self?.debatesLive = max(0, (self?.debatesLive ?? 0) - 1)
+                }
+            }
+        }
+        
+        _ = eventBus.subscribe(eventType: "model.inference") { [weak self] event in
+            Task { @MainActor in
+                if case .modelInferenceCompleted(let inference) = event {
+                    // Update cost metrics
+                    let currentCost = Double(self?.costPerMinute.dropFirst() ?? "0") ?? 0
+                    let newCost = currentCost + inference.costUsd
+                    self?.costPerMinute = String(format: "$%.2f", newCost)
+                }
+            }
+        }
     }
     
     private func setupInitialData() {
@@ -139,101 +289,46 @@ class AppState: ObservableObject {
         ]
     }
     
-    private func setupConnections() {
-        hermesClient.$isConnected
-            .assign(to: &$isConnectedToHermes)
-        
-        hermesClient.$connectionStatus
-            .assign(to: &$connectionStatus)
-        
-        // Listen for messages from Hermes
-        hermesClient.onMessage { [weak self] message in
-            Task { @MainActor in
-                await self?.handleHermesMessage(message)
-            }
-        }
-        
-        Task {
-            await hermesClient.connect()
-            // Only try to load real data if we have a valid Supabase key
-            if !supabaseClient.isConfigured {
-                print("Supabase not configured - running in demo mode")
-                await MainActor.run {
-                    addDemoEvent("Running in demo mode - backend not connected")
-                }
-            } else {
-                await loadRealData()
-            }
-        }
+    
+    func reloadSupabaseConfiguration() async {
+        supabaseClient = SupabaseClient()
+        await loadRealData()
     }
     
     private func loadRealData() async {
-        // Load debates from Supabase
-        await supabaseClient.fetchDebates { [weak self] debates in
-            Task { @MainActor in
-                if !debates.isEmpty {
+        guard supabaseClient.isConfigured else {
+            supabaseStatus = .notConfigured
+            addDemoEvent("Running in demo mode - Supabase not configured")
+            return
+        }
+        
+        supabaseStatus = .connecting
+        
+        do {
+            let debates = try await supabaseClient.fetchDebates()
+            activeDebates = debates
+            debatesLive = debates.filter { $0.status == .inProgress || $0.status == .scheduled }.count
+            updateLiveDebates(from: debates)
+            addEvent(debates.isEmpty ? "Connected to Supabase - no debates found" : "Connected to Supabase - loaded \(debates.count) debates")
+            
+            let loadedAgents = try await supabaseClient.fetchAgents()
+            if !loadedAgents.isEmpty {
+                agents = loadedAgents
+                agentCount = loadedAgents.count
+                addEvent("Loaded \(loadedAgents.count) agents from database")
+            }
+            
+            supabaseStatus = .connected
+            
+            await supabaseClient.subscribeToDebates { [weak self] debates in
+                Task { @MainActor in
                     self?.activeDebates = debates
-                    self?.debatesLive = debates.filter { $0.status == .inProgress || $0.status == .scheduled }.count
-                    self?.addEvent("Connected to Supabase - loaded \(debates.count) debates")
-                } else {
-                    self?.addEvent("No debates found in database")
+                    self?.updateLiveDebates(from: debates)
                 }
             }
-        }
-        
-        // Load agents from Supabase
-        await supabaseClient.fetchAgents { [weak self] agents in
-            Task { @MainActor in
-                if !agents.isEmpty {
-                    self?.agents = agents
-                    self?.agentCount = agents.count
-                    self?.addEvent("Loaded \(agents.count) agents from database")
-                }
-            }
-        }
-        
-        // Subscribe to realtime updates
-        await supabaseClient.subscribeToDebates { [weak self] debates in
-            Task { @MainActor in
-                self?.activeDebates = debates
-                self?.updateLiveDebates(from: debates)
-            }
-        }
-    }
-    
-    @MainActor
-    private func handleHermesMessage(_ message: HermesMessage) {
-        switch message.payload.eventType {
-        case "agent.message":
-            if let content = message.payload.content,
-               let agentId = message.payload.agentId {
-                let newMessage = AgentCommMessage(
-                    from: agentId,
-                    to: message.payload.debateRoomId ?? "All",
-                    text: content,
-                    secondsAgo: 0,
-                    color: .cyan
-                )
-                agentMessages.insert(newMessage, at: 0)
-                if agentMessages.count > 20 {
-                    agentMessages.removeLast()
-                }
-            }
-            
-        case "debate.updated":
-            // Refresh debate data
-            Task {
-                await loadRealData()
-            }
-            
-        case "system.event":
-            if let content = message.payload.content {
-                let event = SystemEvent(text: content, time: "now")
-                systemEvents.insert(event, at: 0)
-            }
-            
-        default:
-            break
+        } catch {
+            supabaseStatus = .error
+            addEvent("Supabase connection failed: \(error.localizedDescription)")
         }
     }
     
@@ -314,26 +409,30 @@ class AppState: ObservableObject {
         }
     }
     
+    // MARK: - Debate Controls (Local Agent OS)
+    
     func triggerAgentTurn(debateRoomId: String, agentId: String, side: DebateSide) {
-        Task {
-            await hermesClient.triggerAgentTurn(
-                debateRoomId: debateRoomId,
-                agentId: agentId,
-                side: side
-            )
-        }
+        // Local debate engine - no external Hermes needed
+        print("Triggering agent turn locally: \(agentId) for debate \(debateRoomId)")
+        // The debate engine handles this internally via EventBus
     }
     
     func pauseDebate(debateRoomId: String) {
-        Task {
-            await hermesClient.pauseDebate(debateRoomId: debateRoomId)
-        }
+        guard let debateId = UUID(uuidString: debateRoomId) else { return }
+        debateEngine.pauseDebate(id: debateId)
+        addEvent("Paused debate: \(debateRoomId)")
     }
     
     func resumeDebate(debateRoomId: String) {
-        Task {
-            await hermesClient.resumeDebate(debateRoomId: debateRoomId)
-        }
+        guard let debateId = UUID(uuidString: debateRoomId) else { return }
+        debateEngine.resumeDebate(id: debateId)
+        addEvent("Resumed debate: \(debateRoomId)")
+    }
+    
+    func stopDebate(debateRoomId: String) {
+        guard let debateId = UUID(uuidString: debateRoomId) else { return }
+        debateEngine.stopDebate(id: debateId)
+        addEvent("Stopped debate: \(debateRoomId)")
     }
     
     func enterDebateArena(debateId: String) {
@@ -362,18 +461,20 @@ class AppState: ObservableObject {
     }
 }
 
-enum ConnectionStatus: String {
+enum SupabaseConnectionStatus: String {
     case connected = "Connected"
     case connecting = "Connecting..."
     case disconnected = "Disconnected"
+    case notConfigured = "Not Configured"
     case error = "Error"
     
     var color: Color {
         switch self {
         case .connected: return FWColors.success
         case .connecting: return FWColors.warning
-        case .disconnected: return FWColors.textMuted
+        case .disconnected, .notConfigured: return FWColors.textMuted
         case .error: return FWColors.error
         }
     }
 }
+

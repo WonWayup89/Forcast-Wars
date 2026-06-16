@@ -1,6 +1,24 @@
 import Foundation
 import Combine
+import SwiftUI
 
+enum ConnectionStatus: String {
+    case connected = "Connected"
+    case connecting = "Connecting..."
+    case disconnected = "Disconnected"
+    case error = "Error"
+    
+    var color: Color {
+        switch self {
+        case .connected: return .green
+        case .connecting: return .orange
+        case .disconnected: return .gray
+        case .error: return .red
+        }
+    }
+}
+
+@MainActor
 class HermesClient: ObservableObject {
     @Published var isConnected = false
     @Published var connectionStatus: ConnectionStatus = .disconnected
@@ -39,7 +57,10 @@ class HermesClient: ObservableObject {
         webSocketTask = session.webSocketTask(with: request)
         
         webSocketTask?.resume()
-        
+
+        // Brief pause to allow the OS connection attempt to settle
+        try? await Task.sleep(nanoseconds: 100_000_000)
+
         do {
             try await receiveMessages()
         } catch {
@@ -63,14 +84,17 @@ class HermesClient: ObservableObject {
     }
     
     private func receiveMessages() async throws {
+        var receivedAtLeastOne = false
+
         while let task = webSocketTask, task.state == .running {
             let message = try await task.receive()
-            
+            receivedAtLeastOne = true
+
             await MainActor.run {
                 self.isConnected = true
                 self.connectionStatus = .connected
             }
-            
+
             switch message {
             case .string(let text):
                 handleMessage(text)
@@ -81,6 +105,11 @@ class HermesClient: ObservableObject {
             @unknown default:
                 break
             }
+        }
+
+        // If the loop never ran, the connection failed before reaching .running state
+        if !receivedAtLeastOne {
+            throw URLError(.cannotConnectToHost)
         }
     }
     

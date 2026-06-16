@@ -14,10 +14,12 @@ let package = Package(
         .executableTarget(
             name: "ForecastWarsControl",
             path: ".",
-            exclude: ["Resources", "PreviewContent", "Package.swift"],
-            swiftSettings: [
-                .unsafeFlags(["-suppress-warnings"])
-            ]
+            exclude: ["Resources", "PreviewContent", "Package.swift", "Tests"]
+        ),
+        .testTarget(
+            name: "ForecastWarsControlTests",
+            dependencies: ["ForecastWarsControl"],
+            path: "Tests/ForecastWarsControlTests"
         ),
     ]
 )

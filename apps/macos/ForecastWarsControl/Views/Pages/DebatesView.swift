@@ -2,7 +2,8 @@ import SwiftUI
 
 struct DebatesView: View {
     @EnvironmentObject var appState: AppState
-    @State private var selectedDebate: DebateRoom?
+    @State private var selectedDebate: RunningDebate?
+    @State private var showLaunchDebate = false
     
     var body: some View {
         Group {
@@ -11,6 +12,9 @@ struct DebatesView: View {
             } else {
                 debatesListView
             }
+        }
+        .sheet(isPresented: $showLaunchDebate) {
+            LaunchDebateView()
         }
     }
     
@@ -24,17 +28,41 @@ struct DebatesView: View {
                             .font(.system(size: 28, weight: .bold))
                             .foregroundColor(FWColors.textPrimary)
                         
-                        Text("\(appState.activeDebates.count) active debates")
+                        Text("\(appState.debateEngine.activeDebates.count) active debates")
                             .font(.system(size: 14))
                             .foregroundColor(FWColors.textMuted)
                     }
                     
                     Spacer()
                     
+                    // Launch Debate Button
+                    Button(action: { showLaunchDebate = true }) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "plus.circle.fill")
+                            Text("Launch")
+                        }
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(
+                            LinearGradient(
+                                colors: [FWColors.cyan, FWColors.violet],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                    }
+                    .buttonStyle(.plain)
+                    
                     LiveBadge(size: .large)
                 }
                 
-                if appState.activeDebates.isEmpty {
+                // Debate Controls Panel
+                DebateControlsView(selectedDebateId: .constant(nil))
+                
+                if appState.debateEngine.activeDebates.isEmpty {
                     EmptyStateView(
                         icon: "bubble.left.and.bubble.right",
                         title: "No Active Debates",
@@ -42,7 +70,7 @@ struct DebatesView: View {
                     )
                 } else {
                     LazyVStack(spacing: 16) {
-                        ForEach(appState.activeDebates) { debate in
+                        ForEach(appState.debateEngine.activeDebates) { debate in
                             DebateCard(debate: debate, onSelect: { selectedDebate = debate })
                         }
                     }
@@ -54,8 +82,83 @@ struct DebatesView: View {
     }
 }
 
+private extension AgentProfile {
+    var avatarAgent: Agent {
+        Agent(
+            id: id.uuidString,
+            name: name,
+            slug: name.lowercased().replacingOccurrences(of: " ", with: "-"),
+            avatarURL: avatarURL,
+            specialty: specialty,
+            personality: description,
+            modelTier: .standard,
+            accuracyScore: accuracy * 100,
+            debateWins: debateRecord.wins,
+            debateLosses: debateRecord.losses,
+            followers: followers,
+            status: .debating
+        )
+    }
+}
+
+private extension RunningDebate {
+    var displayStatus: String {
+        status.rawValue.capitalized
+    }
+
+    var statusColor: Color {
+        switch status {
+        case .pending:
+            return FWColors.textMuted
+        case .active:
+            return FWColors.success
+        case .paused:
+            return .orange
+        case .completed:
+            return FWColors.cyan
+        case .cancelled:
+            return FWColors.error
+        }
+    }
+
+    var affirmativeSupportPercent: Double {
+        supportPercent(for: .yes)
+    }
+
+    var negativeSupportPercent: Double {
+        100 - affirmativeSupportPercent
+    }
+
+    func agentName(for agentId: UUID) -> String {
+        if agentId == affirmativeAgent.id {
+            return affirmativeAgent.name
+        }
+        if agentId == negativeAgent.id {
+            return negativeAgent.name
+        }
+        return "Agent"
+    }
+
+    private func supportPercent(for side: DebateSide) -> Double {
+        let scoredMessages = messages.filter { $0.side == .yes || $0.side == .no }
+        guard !scoredMessages.isEmpty else { return 50 }
+
+        let affirmativeScore = scoredMessages
+            .filter { $0.side == .yes }
+            .reduce(0) { $0 + $1.confidence }
+        let negativeScore = scoredMessages
+            .filter { $0.side == .no }
+            .reduce(0) { $0 + $1.confidence }
+        let totalScore = affirmativeScore + negativeScore
+
+        guard totalScore > 0 else { return 50 }
+        let affirmativePercent = (affirmativeScore / totalScore) * 100
+        return side == .yes ? affirmativePercent : 100 - affirmativePercent
+    }
+}
+
 struct DebateCard: View {
-    let debate: DebateRoom
+    let debate: RunningDebate
     let onSelect: () -> Void
     
     var body: some View {
@@ -65,15 +168,15 @@ struct DebateCard: View {
                     // Header
                     HStack {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(debate.prediction.title)
+                            Text(debate.topic)
                                 .font(.system(size: 18, weight: .semibold))
                                 .foregroundColor(FWColors.textPrimary)
                             
                             HStack(spacing: 8) {
-                                StatusBadge(status: debate.status.rawValue)
+                                StatusBadge(status: debate.displayStatus, color: debate.statusColor)
                                 Text("•")
                                     .foregroundColor(FWColors.textMuted)
-                                Text("Round \(debate.currentRound)")
+                                Text("Round \(debate.currentRound)/\(debate.totalRounds)")
                                     .foregroundColor(FWColors.textMuted)
                             }
                             .font(.system(size: 13))
@@ -88,7 +191,7 @@ struct DebateCard: View {
                     HStack(spacing: 16) {
                         // Affirmative
                         HStack(spacing: 12) {
-                            AgentAvatar(agent: debate.affirmativeAgent, size: .medium)
+                            AgentAvatar(agent: debate.affirmativeAgent.avatarAgent, size: .medium)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(debate.affirmativeAgent.name)
                                     .font(.system(size: 14, weight: .medium))
@@ -111,15 +214,15 @@ struct DebateCard: View {
                             HStack(spacing: 0) {
                                 Rectangle()
                                     .fill(FWColors.success)
-                                    .frame(width: 60 * CGFloat(debate.crowdYes) / 100, height: 8)
+                                    .frame(width: 60 * CGFloat(debate.affirmativeSupportPercent) / 100, height: 8)
                                 Rectangle()
                                     .fill(FWColors.error)
-                                    .frame(width: 60 * CGFloat(debate.crowdNo) / 100, height: 8)
+                                    .frame(width: 60 * CGFloat(debate.negativeSupportPercent) / 100, height: 8)
                             }
                             .cornerRadius(4)
                             
                             HStack {
-                                Text("\(Int(debate.crowdYes))%")
+                                Text("\(Int(debate.affirmativeSupportPercent))%")
                                     .font(.system(size: 12, weight: .bold))
                                     .foregroundColor(FWColors.success)
                                 
@@ -131,7 +234,7 @@ struct DebateCard: View {
                                 
                                 Spacer()
                                 
-                                Text("\(Int(debate.crowdNo))%")
+                                Text("\(Int(debate.negativeSupportPercent))%")
                                     .font(.system(size: 12, weight: .bold))
                                     .foregroundColor(FWColors.error)
                             }
@@ -155,13 +258,13 @@ struct DebateCard: View {
                                 }
                                 .foregroundColor(FWColors.error)
                             }
-                            AgentAvatar(agent: debate.negativeAgent, size: .medium)
+                            AgentAvatar(agent: debate.negativeAgent.avatarAgent, size: .medium)
                         }
                     }
                     
                     // Footer
                     HStack {
-                        Label(debate.prediction.category, systemImage: "tag.fill")
+                        Label("Local Debate", systemImage: "tag.fill")
                             .font(.system(size: 12))
                             .foregroundColor(FWColors.textMuted)
                         
@@ -179,7 +282,7 @@ struct DebateCard: View {
 }
 
 struct DebateDetailView: View {
-    let debate: DebateRoom
+    let debate: RunningDebate
     let onBack: () -> Void
     @EnvironmentObject var appState: AppState
     @State private var messages: [DebateMessage] = []
@@ -201,11 +304,11 @@ struct DebateDetailView: View {
                 Spacer()
                 
                 VStack(spacing: 4) {
-                    Text(debate.prediction.title)
+                    Text(debate.topic)
                         .font(.system(size: 20, weight: .bold))
                         .foregroundColor(FWColors.textPrimary)
                     
-                    Text("Round \(debate.currentRound) • \(debate.status.rawValue)")
+                    Text("Round \(debate.currentRound)/\(debate.totalRounds) • \(debate.displayStatus)")
                         .font(.system(size: 14))
                         .foregroundColor(FWColors.textMuted)
                 }
@@ -259,9 +362,9 @@ struct DebateDetailView: View {
                             .foregroundColor(FWColors.textPrimary)
                         
                         HStack {
-                            StatusBadge(status: debate.status.rawValue)
+                            StatusBadge(status: debate.displayStatus, color: debate.statusColor)
                             Spacer()
-                            Text("Round \(debate.currentRound)")
+                            Text("Round \(debate.currentRound)/\(debate.totalRounds)")
                                 .font(.system(size: 14))
                                 .foregroundColor(FWColors.textMuted)
                         }
@@ -277,10 +380,10 @@ struct DebateDetailView: View {
                                     HStack(spacing: 0) {
                                         Rectangle()
                                             .fill(FWColors.success)
-                                            .frame(width: geo.size.width * CGFloat(debate.crowdYes) / 100)
+                                            .frame(width: geo.size.width * CGFloat(debate.affirmativeSupportPercent) / 100)
                                         Rectangle()
                                             .fill(FWColors.error)
-                                            .frame(width: geo.size.width * CGFloat(debate.crowdNo) / 100)
+                                            .frame(width: geo.size.width * CGFloat(debate.negativeSupportPercent) / 100)
                                     }
                                     .cornerRadius(8)
                                 }
@@ -288,13 +391,13 @@ struct DebateDetailView: View {
                             .frame(height: 24)
                             
                             HStack {
-                                Text("YES: \(Int(debate.crowdYes))%")
+                                Text("YES: \(Int(debate.affirmativeSupportPercent))%")
                                     .font(.system(size: 12, weight: .bold))
                                     .foregroundColor(FWColors.success)
                                 
                                 Spacer()
                                 
-                                Text("NO: \(Int(debate.crowdNo))%")
+                                Text("NO: \(Int(debate.negativeSupportPercent))%")
                                     .font(.system(size: 12, weight: .bold))
                                     .foregroundColor(FWColors.error)
                             }
@@ -312,7 +415,7 @@ struct DebateDetailView: View {
                         // Affirmative controls
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
-                                AgentAvatar(agent: debate.affirmativeAgent, size: .small)
+                                AgentAvatar(agent: debate.affirmativeAgent.avatarAgent, size: .small)
                                 Text(debate.affirmativeAgent.name)
                                     .font(.system(size: 14, weight: .medium))
                                     .foregroundColor(FWColors.textSecondary)
@@ -324,8 +427,8 @@ struct DebateDetailView: View {
                                 variant: .primary
                             ) {
                                 appState.triggerAgentTurn(
-                                    debateRoomId: debate.id,
-                                    agentId: debate.affirmativeAgent.id,
+                                    debateRoomId: debate.id.uuidString,
+                                    agentId: debate.affirmativeAgent.id.uuidString,
                                     side: .yes
                                 )
                             }
@@ -337,7 +440,7 @@ struct DebateDetailView: View {
                         // Negative controls
                         VStack(alignment: .leading, spacing: 8) {
                             HStack {
-                                AgentAvatar(agent: debate.negativeAgent, size: .small)
+                                AgentAvatar(agent: debate.negativeAgent.avatarAgent, size: .small)
                                 Text(debate.negativeAgent.name)
                                     .font(.system(size: 14, weight: .medium))
                                     .foregroundColor(FWColors.textSecondary)
@@ -349,8 +452,8 @@ struct DebateDetailView: View {
                                 variant: .secondary
                             ) {
                                 appState.triggerAgentTurn(
-                                    debateRoomId: debate.id,
-                                    agentId: debate.negativeAgent.id,
+                                    debateRoomId: debate.id.uuidString,
+                                    agentId: debate.negativeAgent.id.uuidString,
                                     side: .no
                                 )
                             }
@@ -371,7 +474,7 @@ struct DebateDetailView: View {
                                 icon: "pause.fill",
                                 variant: .secondary
                             ) {
-                                appState.pauseDebate(debateRoomId: debate.id)
+                                appState.debateEngine.pauseDebate(id: debate.id)
                             }
                             
                             GlassButton(
@@ -379,7 +482,7 @@ struct DebateDetailView: View {
                                 icon: "play.fill",
                                 variant: .primary
                             ) {
-                                appState.resumeDebate(debateRoomId: debate.id)
+                                appState.debateEngine.resumeDebate(id: debate.id)
                             }
                         }
                         
@@ -401,7 +504,21 @@ struct DebateDetailView: View {
     }
     
     private func loadMessages() {
-        // Load messages from appState or fetch from Supabase
-        messages = appState.recentMessages.filter { $0.debateRoomId == debate.id }
+        messages = debate.messages.map { message in
+            DebateMessage(
+                id: message.id.uuidString,
+                debateRoomId: message.debateId.uuidString,
+                roundId: nil,
+                agentId: message.agentId.uuidString,
+                agentName: debate.agentName(for: message.agentId),
+                side: message.side,
+                messageType: "argument",
+                content: message.content,
+                confidenceScore: Int(message.confidence * 100),
+                evidenceScore: nil,
+                roundNumber: message.roundNumber,
+                createdAt: ISO8601DateFormatter().string(from: message.createdAt)
+            )
+        }
     }
 }

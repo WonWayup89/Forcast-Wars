@@ -1,21 +1,63 @@
 import Foundation
-import Combine
 
-class SupabaseClient: ObservableObject {
-    private let url: String
-    private let anonKey: String
+struct SupabaseDebateMessageInsert: Encodable {
+    let debateRoomId: String
+    let agentId: String
+    let agentName: String
+    let side: String
+    let messageType: String
+    let content: String
+    let confidenceScore: Int
+    let roundNumber: Int
+    
+    enum CodingKeys: String, CodingKey {
+        case debateRoomId = "debate_room_id"
+        case agentId = "agent_id"
+        case agentName = "agent_name"
+        case side
+        case messageType = "message_type"
+        case content
+        case confidenceScore = "confidence_score"
+        case roundNumber = "round_number"
+    }
+}
+
+class SupabaseClient {
+    static let defaultURL = "https://kowzjzizubqsdnajsubd.supabase.co"
+    
+    let url: String
+    let anonKey: String
     
     var isConfigured: Bool {
-        !anonKey.isEmpty && anonKey != ""
+        !url.isEmpty && !anonKey.isEmpty && !anonKey.contains("sb_secret_")
     }
     
     init(
-        url: String = "https://kowzjzizubqsdnajsubd.supabase.co",
-        anonKey: String? = nil
+        url: String? = nil,
+        anonKey: String? = nil,
+        userDefaults: UserDefaults = .standard
     ) {
+        let environment = ProcessInfo.processInfo.environment
         self.url = url
-        // Try to load from environment or use provided key
-        self.anonKey = anonKey ?? ProcessInfo.processInfo.environment["SUPABASE_ANON_KEY"] ?? ""
+            ?? environment["SUPABASE_URL"]
+            ?? userDefaults.string(forKey: "supabase_url")
+            ?? Self.defaultURL
+        self.anonKey = anonKey
+            ?? environment["SUPABASE_ANON_KEY"]
+            ?? environment["SUPABASE_PUBLISHABLE_KEY"]
+            ?? userDefaults.string(forKey: "supabase_key")
+            ?? ""
+    }
+    
+    private func makeRequest(endpoint: String) throws -> URLRequest {
+        guard let requestURL = URL(string: endpoint) else {
+            throw SupabaseError.invalidURL
+        }
+        
+        var request = URLRequest(url: requestURL)
+        request.setValue(anonKey, forHTTPHeaderField: "apikey")
+        request.setValue("Bearer \(anonKey)", forHTTPHeaderField: "Authorization")
+        return request
     }
     
     // MARK: - Debates
@@ -23,9 +65,7 @@ class SupabaseClient: ObservableObject {
     func fetchDebates() async throws -> [DebateRoom] {
         let endpoint = "\(url)/rest/v1/debate_rooms?select=*,prediction:predictions(*),affirmativeAgent:agents!affirmative_agent_id(*),negativeAgent:agents!negative_agent_id(*)"
         
-        var request = URLRequest(url: URL(string: endpoint)!)
-        request.setValue(anonKey, forHTTPHeaderField: "apikey")
-        request.setValue("Bearer \(anonKey)", forHTTPHeaderField: "Authorization")
+        let request = try makeRequest(endpoint: endpoint)
         
         let (data, response) = try await URLSession.shared.data(for: request)
         
@@ -40,9 +80,7 @@ class SupabaseClient: ObservableObject {
     func fetchDebateMessages(debateRoomId: String) async throws -> [DebateMessage] {
         let endpoint = "\(url)/rest/v1/debate_messages?debate_room_id=eq.\(debateRoomId)&select=*,agent:agents(name)"
         
-        var request = URLRequest(url: URL(string: endpoint)!)
-        request.setValue(anonKey, forHTTPHeaderField: "apikey")
-        request.setValue("Bearer \(anonKey)", forHTTPHeaderField: "Authorization")
+        let request = try makeRequest(endpoint: endpoint)
         
         let (data, response) = try await URLSession.shared.data(for: request)
         
@@ -59,9 +97,7 @@ class SupabaseClient: ObservableObject {
     func fetchAgents() async throws -> [Agent] {
         let endpoint = "\(url)/rest/v1/agents?select=*"
         
-        var request = URLRequest(url: URL(string: endpoint)!)
-        request.setValue(anonKey, forHTTPHeaderField: "apikey")
-        request.setValue("Bearer \(anonKey)", forHTTPHeaderField: "Authorization")
+        let request = try makeRequest(endpoint: endpoint)
         
         let (data, response) = try await URLSession.shared.data(for: request)
         
@@ -95,6 +131,23 @@ class SupabaseClient: ObservableObject {
         }
     }
     
+    // MARK: - Writes
+    
+    func createDebateMessage(_ message: SupabaseDebateMessageInsert) async throws {
+        let endpoint = "\(url)/rest/v1/debate_messages"
+        var request = try makeRequest(endpoint: endpoint)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("return=minimal", forHTTPHeaderField: "Prefer")
+        request.httpBody = try JSONEncoder().encode(message)
+        
+        let (_, response) = try await URLSession.shared.data(for: request)
+        guard let httpResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpResponse.statusCode) else {
+            throw SupabaseError.saveFailed
+        }
+    }
+    
     // MARK: - Realtime Subscriptions
     
     func subscribeToDebates(update: @escaping ([DebateRoom]) -> Void) async {
@@ -120,9 +173,7 @@ class SupabaseClient: ObservableObject {
     func fetchLeaderboard() async throws -> [LeaderboardEntry] {
         let endpoint = "\(url)/rest/v1/profiles?select=*&order=reputation_score.desc"
         
-        var request = URLRequest(url: URL(string: endpoint)!)
-        request.setValue(anonKey, forHTTPHeaderField: "apikey")
-        request.setValue("Bearer \(anonKey)", forHTTPHeaderField: "Authorization")
+        let request = try makeRequest(endpoint: endpoint)
         
         let (data, response) = try await URLSession.shared.data(for: request)
         
@@ -152,4 +203,5 @@ enum SupabaseError: Error {
     case fetchFailed
     case invalidURL
     case decodingFailed
+    case saveFailed
 }

@@ -14,7 +14,7 @@ struct ConstellationView: View {
                 LiveDebateFeedPanel()
                     .frame(height: 380)
                 
-                AgentCommunicationsPanel()
+                LegacyAgentCommunicationsPanel()
                     .frame(maxHeight: .infinity)
             }
             .frame(width: 340)
@@ -31,13 +31,13 @@ struct ConstellationNetworkView: View {
     @EnvironmentObject var appState: AppState
     @State private var pulseScale: CGFloat = 1.0
     
-    let constellations: [ConstellationData] = [
-        ConstellationData(name: "RESEARCH", subtitle: "24 Agents", color: FWColors.researchConstellation, angle: 210, distance: 200, icon: "magnifyingglass"),
-        ConstellationData(name: "INTELLIGENCE", subtitle: "18 Agents", color: FWColors.intelligenceConstellation, angle: 330, distance: 180, icon: "brain.head.profile"),
-        ConstellationData(name: "DEBATE ARENA", subtitle: "14 Active", color: FWColors.debateConstellation, angle: 30, distance: 160, icon: "bubble.left.and.bubble.right"),
-        ConstellationData(name: "CONTENT", subtitle: "22 Agents", color: FWColors.contentConstellation, angle: 90, distance: 220, icon: "doc.text"),
-        ConstellationData(name: "STRATEGY", subtitle: "16 Agents", color: FWColors.strategyConstellation, angle: 150, distance: 190, icon: "chess"),
-        ConstellationData(name: "OPERATIONS", subtitle: "19 Agents", color: FWColors.operationsConstellation, angle: 270, distance: 170, icon: "gearshape.2")
+    let constellations: [LegacyConstellationData] = [
+        LegacyConstellationData(name: "RESEARCH", subtitle: "24 Agents", color: FWColors.researchConstellation, angle: 210, distance: 200, icon: "magnifyingglass"),
+        LegacyConstellationData(name: "INTELLIGENCE", subtitle: "18 Agents", color: FWColors.intelligenceConstellation, angle: 330, distance: 180, icon: "brain.head.profile"),
+        LegacyConstellationData(name: "DEBATE ARENA", subtitle: "14 Active", color: FWColors.debateConstellation, angle: 30, distance: 160, icon: "bubble.left.and.bubble.right"),
+        LegacyConstellationData(name: "CONTENT", subtitle: "22 Agents", color: FWColors.contentConstellation, angle: 90, distance: 220, icon: "doc.text"),
+        LegacyConstellationData(name: "STRATEGY", subtitle: "16 Agents", color: FWColors.strategyConstellation, angle: 150, distance: 190, icon: "chess"),
+        LegacyConstellationData(name: "OPERATIONS", subtitle: "19 Agents", color: FWColors.operationsConstellation, angle: 270, distance: 170, icon: "gearshape.2")
     ]
     
     var body: some View {
@@ -82,7 +82,7 @@ struct ConstellationNetworkView: View {
     }
 }
 
-struct ConstellationData: Identifiable {
+struct LegacyConstellationData: Identifiable {
     let id = UUID()
     let name: String
     let subtitle: String
@@ -303,7 +303,7 @@ struct ConstellationGrid: View {
 
 // MARK: - Live Debate Feed Panel
 
-struct LiveDebateFeedPanel: View {
+struct LegacyLiveDebateFeedPanel: View {
     @EnvironmentObject var appState: AppState
     
     var body: some View {
@@ -455,7 +455,7 @@ struct ActivityRow: View {
 
 // MARK: - Agent Communications Panel
 
-struct AgentCommunicationsPanel: View {
+struct LegacyAgentCommunicationsPanel: View {
     @EnvironmentObject var appState: AppState
     
     var body: some View {
@@ -483,7 +483,7 @@ struct AgentCommunicationsPanel: View {
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(spacing: 10) {
                         ForEach(communicationData) { comm in
-                            CommunicationRow(data: comm)
+                            LegacyCommunicationRow(data: comm)
                         }
                     }
                 }
@@ -509,7 +509,7 @@ struct CommunicationData: Identifiable {
     let color: Color
 }
 
-struct CommunicationRow: View {
+struct LegacyCommunicationRow: View {
     let data: CommunicationData
     
     var body: some View {
