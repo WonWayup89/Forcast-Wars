@@ -55,17 +55,30 @@ struct LaunchDebateView: View {
                             .font(.system(size: 14, weight: .medium))
                             .foregroundColor(FWColors.textSecondary)
                         
-                        TextEditor(text: $topic)
-                            .font(.system(size: 16))
-                            .foregroundColor(FWColors.textPrimary)
-                            .frame(height: 80)
-                            .padding(12)
-                            .background(FWColors.glassBackground)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12)
-                                    .stroke(FWColors.glassBorderHover, lineWidth: 1)
-                            )
+                        ZStack(alignment: .topLeading) {
+                            if topic.isEmpty {
+                                Text("Enter debate topic...")
+                                    .font(.system(size: 16))
+                                    .foregroundColor(FWColors.textMuted)
+                                    .padding(12)
+                                    .allowsHitTesting(false)
+                            }
+                            
+                            TextEditor(text: $topic)
+                                .font(.system(size: 16))
+                                .foregroundColor(FWColors.textPrimary)
+                                .scrollContentBackground(.hidden)
+                                .background(Color.clear)
+                                .padding(8)
+                                .frame(height: 80)
+                        }
+                        .padding(4)
+                        .background(FWColors.glassBackground)
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(FWColors.glassBorderHover, lineWidth: 1)
+                        )
                     }
                     
                     // Agent Selection
