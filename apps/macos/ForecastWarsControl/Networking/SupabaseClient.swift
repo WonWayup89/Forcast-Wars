@@ -149,6 +149,80 @@ class SupabaseClient {
         }
     }
     
+    // MARK: - Agent Management
+    
+    struct SupabaseAgentInsert: Encodable {
+        let id: String
+        let name: String
+        let slug: String
+        let avatarUrl: String?
+        let specialty: String
+        let personality: String
+        let modelTier: String
+        let accuracyScore: Double
+        let debateWins: Int
+        let debateLosses: Int
+        let followers: Int
+        let status: String
+        let role: String
+        let memoryCount: Int
+        
+        enum CodingKeys: String, CodingKey {
+            case id
+            case name
+            case slug
+            case avatarUrl = "avatar_url"
+            case specialty
+            case personality
+            case modelTier = "model_tier"
+            case accuracyScore = "accuracy_score"
+            case debateWins = "debate_wins"
+            case debateLosses = "debate_losses"
+            case followers
+            case status
+            case role
+            case memoryCount = "memory_count"
+        }
+    }
+    
+    /// Upsert agent to Supabase (create or update)
+    func upsertAgent(_ agent: SupabaseAgentInsert) async throws {
+        let endpoint = "\(url)/rest/v1/agents"
+        var request = try makeRequest(endpoint: endpoint)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("return=minimal", forHTTPHeaderField: "Prefer")
+        request.setValue("resolution=merge-duplicates", forHTTPHeaderField: "Prefer")
+        request.httpBody = try JSONEncoder().encode(agent)
+        
+        let (_, response) = try await URLSession.shared.data(for: request)
+        guard let httpResponse = response as? HTTPURLResponse,
+              (200...299).contains(httpResponse.statusCode) else {
+            throw SupabaseError.saveFailed
+        }
+    }
+    
+    /// Sync local agent profile to Supabase
+    func syncAgentToSupabase(_ profile: AgentProfile) async throws {
+        let agent = SupabaseAgentInsert(
+            id: profile.id.uuidString,
+            name: profile.name,
+            slug: profile.name.lowercased().replacingOccurrences(of: " ", with: "-"),
+            avatarUrl: profile.avatarURL,
+            specialty: profile.specialty,
+            personality: profile.description,
+            modelTier: profile.modelPreferences.first?.provider.rawValue ?? "standard",
+            accuracyScore: profile.accuracy * 100,
+            debateWins: profile.debateRecord.wins,
+            debateLosses: profile.debateRecord.losses,
+            followers: profile.followers,
+            status: "online",
+            role: "AI Agent",
+            memoryCount: 0
+        )
+        try await upsertAgent(agent)
+    }
+    
     // MARK: - Realtime Subscriptions
     
     func subscribeToDebates(update: @escaping ([DebateRoom]) -> Void) async {

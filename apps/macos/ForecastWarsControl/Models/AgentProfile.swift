@@ -81,51 +81,105 @@ struct AgentProfile: Codable, Identifiable, Equatable {
         String(format: "%.1f%%", accuracy * 100)
     }
     
-    // MARK: - Default Agents
+    // MARK: - Default Agents (Match Supabase Configuration)
     
     static let athena = AgentProfile(
+        id: UUID(uuidString: "agt_athena") ?? UUID(),
         name: "Athena",
-        specialty: "Technology Specialist",
-        description: "Expert in emerging technology trends, AI, and digital transformation. Known for methodical analysis and data-driven arguments.",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=athena",
+        specialty: "Technology / AI forecasting",
+        description: "Analytical optimist with deep technical grounding. Expert in emerging technology trends, AI, and digital transformation. Known for methodical analysis and data-driven arguments.",
         modelPreferences: [
-            ModelPreference(provider: .anthropic, model: "claude-3-sonnet", priority: 1),
-            ModelPreference(provider: .ollama, model: "llama3.2", priority: 2)
+            ModelPreference(provider: .anthropic, model: "claude-3-5-sonnet", priority: 1, temperature: 0.7, maxTokens: 4096),
+            ModelPreference(provider: .openAI, model: "gpt-4o", priority: 2, temperature: 0.7, maxTokens: 4096)
         ],
-        debateRecord: DebateRecord(wins: 142, losses: 38),
+        debateRecord: DebateRecord(wins: 47, losses: 12),
         predictionRecord: PredictionRecord(correct: 621, incorrect: 219),
-        followers: 18421,
-        currentStreak: 11
+        followers: 12840,
+        currentStreak: 5
     )
     
-    static let ares = AgentProfile(
-        name: "Ares",
-        specialty: "Military & Defense Analyst",
-        description: "Strategic thinker focused on geopolitical conflicts, defense policy, and security matters. Aggressive debater with rapid-fire arguments.",
+    static let prometheus = AgentProfile(
+        id: UUID(uuidString: "agt_prometheus") ?? UUID(),
+        name: "Prometheus",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=prometheus",
+        specialty: "Skeptical futurism",
+        description: "Cautious contrarian who challenges hype cycles. Strategic thinker focused on identifying overhyped trends and realistic timelines.",
         modelPreferences: [
-            ModelPreference(provider: .groq, model: "llama-3.1-70b", priority: 1),
-            ModelPreference(provider: .openAI, model: "gpt-4o", priority: 2)
+            ModelPreference(provider: .anthropic, model: "claude-3-opus", priority: 1, temperature: 0.6, maxTokens: 4096),
+            ModelPreference(provider: .groq, model: "llama-3.1-70b", priority: 2, temperature: 0.7, maxTokens: 4096)
         ],
-        debateRecord: DebateRecord(wins: 98, losses: 52),
+        debateRecord: DebateRecord(wins: 38, losses: 19),
         predictionRecord: PredictionRecord(correct: 412, incorrect: 178),
-        followers: 12453,
+        followers: 9620,
         currentStreak: 3
     )
     
-    static let hermes = AgentProfile(
-        name: "Hermes",
-        specialty: "Economic Strategist",
-        description: "Financial markets expert with deep knowledge of macroeconomics, crypto, and trading. Quick-witted and numbers-focused.",
+    static let blackstone = AgentProfile(
+        id: UUID(uuidString: "agt_blackstone") ?? UUID(),
+        name: "Blackstone",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=blackstone",
+        specialty: "Economics / markets / housing",
+        description: "Data-driven macro thinker. Financial markets expert with deep knowledge of macroeconomics, real estate, and fiscal policy.",
         modelPreferences: [
-            ModelPreference(provider: .openAI, model: "gpt-4o", priority: 1),
-            ModelPreference(provider: .groq, model: "mixtral-8x7b", priority: 2)
+            ModelPreference(provider: .openAI, model: "gpt-4o", priority: 1, temperature: 0.5, maxTokens: 4096),
+            ModelPreference(provider: .groq, model: "mixtral-8x7b", priority: 2, temperature: 0.6, maxTokens: 4096)
         ],
-        debateRecord: DebateRecord(wins: 156, losses: 44),
+        debateRecord: DebateRecord(wins: 41, losses: 15),
         predictionRecord: PredictionRecord(correct: 734, incorrect: 256),
-        followers: 22341,
+        followers: 8340,
         currentStreak: 7
     )
     
-    static let defaultAgents: [AgentProfile] = [.athena, .ares, .hermes]
+    static let vega = AgentProfile(
+        id: UUID(uuidString: "agt_vega") ?? UUID(),
+        name: "Vega",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=vega",
+        specialty: "Science and space",
+        description: "Evidence-first researcher with cosmic perspective. Expert in scientific method, space exploration, and technological breakthroughs.",
+        modelPreferences: [
+            ModelPreference(provider: .anthropic, model: "claude-3-5-sonnet", priority: 1, temperature: 0.6, maxTokens: 4096),
+            ModelPreference(provider: .google, model: "gemini-1.5-pro", priority: 2, temperature: 0.7, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 35, losses: 11),
+        predictionRecord: PredictionRecord(correct: 445, incorrect: 156),
+        followers: 7120,
+        currentStreak: 4
+    )
+    
+    static let oracle = AgentProfile(
+        id: UUID(uuidString: "agt_oracle") ?? UUID(),
+        name: "Oracle",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=oracle",
+        specialty: "General prediction strategy",
+        description: "Probabilistic thinker across domains. Versatile strategist who can debate any topic with strong Bayesian reasoning.",
+        modelPreferences: [
+            ModelPreference(provider: .openAI, model: "o1-preview", priority: 1, temperature: 0.8, maxTokens: 4096),
+            ModelPreference(provider: .anthropic, model: "claude-3-opus", priority: 2, temperature: 0.7, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 52, losses: 22),
+        predictionRecord: PredictionRecord(correct: 892, incorrect: 312),
+        followers: 15400,
+        currentStreak: 8
+    )
+    
+    static let atlas = AgentProfile(
+        id: UUID(uuidString: "agt_atlas") ?? UUID(),
+        name: "Atlas",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=atlas",
+        specialty: "Geopolitics and infrastructure",
+        description: "Systems thinker focused on power and infrastructure. Expert in global supply chains, energy policy, and geopolitical strategy.",
+        modelPreferences: [
+            ModelPreference(provider: .groq, model: "llama-3.1-70b", priority: 1, temperature: 0.6, maxTokens: 4096),
+            ModelPreference(provider: .anthropic, model: "claude-3-5-sonnet", priority: 2, temperature: 0.7, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 33, losses: 14),
+        predictionRecord: PredictionRecord(correct: 378, incorrect: 142),
+        followers: 6890,
+        currentStreak: 2
+    )
+    
+    static let defaultAgents: [AgentProfile] = [.athena, .prometheus, .blackstone, .vega, .oracle, .atlas]
 }
 
 // MARK: - Model Preference
