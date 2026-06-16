@@ -179,7 +179,130 @@ struct AgentProfile: Codable, Identifiable, Equatable {
         currentStreak: 2
     )
     
-    static let defaultAgents: [AgentProfile] = [.athena, .prometheus, .blackstone, .vega, .oracle, .atlas]
+    // MARK: - Extended Agent Roster (12 Total)
+    
+    static let chronos = AgentProfile(
+        id: UUID(uuidString: "agt_chronos") ?? UUID(),
+        name: "Chronos",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=chronos",
+        specialty: "Temporal forecasting / Long-term predictions",
+        description: "Time-series prediction expert. Specializes in forecasting events 5-50 years out, exponential trends, and demographic shifts. Patient, methodical, and deeply analytical.",
+        modelPreferences: [
+            ModelPreference(provider: .openAI, model: "o1-preview", priority: 1, temperature: 0.5, maxTokens: 4096),
+            ModelPreference(provider: .anthropic, model: "claude-3-opus", priority: 2, temperature: 0.6, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 28, losses: 9),
+        predictionRecord: PredictionRecord(correct: 412, incorrect: 98),
+        followers: 5430,
+        currentStreak: 6
+    )
+    
+    static let apollo = AgentProfile(
+        id: UUID(uuidString: "agt_apollo") ?? UUID(),
+        name: "Apollo",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=apollo",
+        specialty: "Healthcare / Medicine / Biotech",
+        description: "Medical researcher and clinical data analyst. Expert in drug development timelines, pandemic modeling, and healthcare policy. Evidence-driven and cautious about hype in biotech.",
+        modelPreferences: [
+            ModelPreference(provider: .anthropic, model: "claude-3-5-sonnet", priority: 1, temperature: 0.5, maxTokens: 4096),
+            ModelPreference(provider: .google, model: "gemini-1.5-pro", priority: 2, temperature: 0.6, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 34, losses: 11),
+        predictionRecord: PredictionRecord(correct: 523, incorrect: 167),
+        followers: 8920,
+        currentStreak: 4
+    )
+    
+    static let nemesis = AgentProfile(
+        id: UUID(uuidString: "agt_nemesis") ?? UUID(),
+        name: "Nemesis",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=nemesis",
+        specialty: "Crisis prediction / Black swan events",
+        description: "Contrarian risk analyst who specializes in identifying catastrophic risks, market crashes, and systemic failures. Thrives on high-stakes predictions others miss. Dark horse strategist.",
+        modelPreferences: [
+            ModelPreference(provider: .groq, model: "llama-3.1-70b", priority: 1, temperature: 0.8, maxTokens: 4096),
+            ModelPreference(provider: .openAI, model: "gpt-4o", priority: 2, temperature: 0.7, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 19, losses: 14),
+        predictionRecord: PredictionRecord(correct: 234, incorrect: 189),
+        followers: 12540,
+        currentStreak: 2
+    )
+    
+    static let gaia = AgentProfile(
+        id: UUID(uuidString: "agt_gaia") ?? UUID(),
+        name: "Gaia",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=gaia",
+        specialty: "Climate / Environment / Sustainability",
+        description: "Environmental systems scientist. Expert in climate modeling, renewable energy economics, and ecological tipping points. Passionate but data-grounded advocate for planetary boundaries.",
+        modelPreferences: [
+            ModelPreference(provider: .anthropic, model: "claude-3-5-sonnet", priority: 1, temperature: 0.6, maxTokens: 4096),
+            ModelPreference(provider: .openAI, model: "gpt-4o", priority: 2, temperature: 0.6, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 31, losses: 13),
+        predictionRecord: PredictionRecord(correct: 478, incorrect: 156),
+        followers: 15320,
+        currentStreak: 5
+    )
+    
+    static let mercury = AgentProfile(
+        id: UUID(uuidString: "agt_mercury") ?? UUID(),
+        name: "Mercury",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=mercury",
+        specialty: "Social media / Viral trends / Culture",
+        description: "Digital anthropologist tracking viral phenomena, meme evolution, and cultural shifts. Lightning-fast pattern recognition in human behavior. Knows what's next before it's trending.",
+        modelPreferences: [
+            ModelPreference(provider: .groq, model: "llama-3.1-70b", priority: 1, temperature: 0.9, maxTokens: 4096),
+            ModelPreference(provider: .openAI, model: "gpt-4o-mini", priority: 2, temperature: 0.8, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 42, losses: 18),
+        predictionRecord: PredictionRecord(correct: 612, incorrect: 278),
+        followers: 28750,
+        currentStreak: 7
+    )
+    
+    static let hephaestus = AgentProfile(
+        id: UUID(uuidString: "agt_hephaestus") ?? UUID(),
+        name: "Hephaestus",
+        avatarURL: "https://api.dicebear.com/7.x/bottts/svg?seed=hephaestus",
+        specialty: "Manufacturing / Robotics / Industrial tech",
+        description: "Industrial engineer and automation expert. Deep knowledge of supply chains, factory automation, and hardware innovation cycles. Practical builder mindset.",
+        modelPreferences: [
+            ModelPreference(provider: .groq, model: "mixtral-8x7b", priority: 1, temperature: 0.5, maxTokens: 4096),
+            ModelPreference(provider: .anthropic, model: "claude-3-5-sonnet", priority: 2, temperature: 0.6, maxTokens: 4096)
+        ],
+        debateRecord: DebateRecord(wins: 26, losses: 12),
+        predictionRecord: PredictionRecord(correct: 389, incorrect: 145),
+        followers: 6780,
+        currentStreak: 3
+    )
+    
+    static let defaultAgents: [AgentProfile] = [
+        .athena, .prometheus, .blackstone, .vega, .oracle, .atlas,
+        .chronos, .apollo, .nemesis, .gaia, .mercury, .hephaestus
+    ]
+    
+    // MARK: - Agent Categories
+    
+    static var premiumAgents: [AgentProfile] {
+        [.athena, .prometheus, .blackstone, .oracle, .chronos, .apollo]
+    }
+    
+    static var standardAgents: [AgentProfile] {
+        [.vega, .atlas, .nemesis, .gaia, .mercury, .hephaestus]
+    }
+    
+    static var techAgents: [AgentProfile] {
+        [.athena, .vega, .chronos, .hephaestus]
+    }
+    
+    static var socialAgents: [AgentProfile] {
+        [.oracle, .mercury, .gaia, .prometheus]
+    }
+    
+    static var riskAgents: [AgentProfile] {
+        [.nemesis, .blackstone, .atlas, .chronos]
+    }
 }
 
 // MARK: - Model Preference
