@@ -106,6 +106,14 @@ struct ActiveTasksPanel: View {
                     progress: 0.45,
                     color: .purple
                 )
+                
+                SystemTaskRow(
+                    icon: "star.fill",
+                    name: "Reputation Update",
+                    detail: "Agent Scoring",
+                    progress: 0.33,
+                    color: .pink
+                )
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 12)
@@ -126,8 +134,9 @@ struct SystemTaskRow: View {
         HStack(spacing: 10) {
             // Icon
             Image(systemName: icon)
-                .font(.system(size: 10))
-                .foregroundColor(color)
+                .font(.system(size: 10, weight: .medium))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(color)
                 .frame(width: 16)
             
             VStack(alignment: .leading, spacing: 2) {
@@ -403,8 +412,9 @@ struct EventRow: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: icon)
-                .font(.system(size: 9))
-                .foregroundColor(color)
+                .font(.system(size: 9, weight: .medium))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(color)
                 .frame(width: 16)
             
             Text(text)
@@ -435,13 +445,13 @@ struct ConstellationLegendPanel: View {
                 .padding(.top, 12)
                 .padding(.bottom, 10)
             
-            // Legend items
+            // Legend items - matching reference exactly
             VStack(spacing: 6) {
-                LegendItem(symbol: "●", label: "Active Agent", color: .cyan)
+                LegendItem(symbol: "●", label: "Active Agent", color: .blue)
                 LegendItem(symbol: "◆", label: "Debate Participant", color: .orange)
-                LegendItem(symbol: "▲", label: "Task Execution", color: .green)
-                LegendItem(symbol: "■", label: "Knowledge / Data", color: .purple)
-                LegendItem(symbol: "◉", label: "Critical Component", color: .red)
+                LegendItem(symbol: "▲", label: "Task Execution", color: .yellow)
+                LegendItem(symbol: "■", label: "Knowledge Node", color: .purple)
+                LegendItem(symbol: "◉", label: "System Core", color: .cyan)
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 12)

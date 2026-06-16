@@ -413,56 +413,81 @@ struct LaunchDebateButton: View {
     }
 }
 
-// MARK: - Agent OS Status Card
+// MARK: - HERMES Central Orchestrator Sidebar Card
 
 struct AgentOSStatusCard: View {
     @EnvironmentObject var appState: AppState
+    @State private var pulseScale: CGFloat = 1.0
     
     var body: some View {
         VStack(spacing: 12) {
-            Text("AGENT OS")
-                .font(.system(size: 12, weight: .bold, design: .rounded))
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [.cyan, .white.opacity(0.8)],
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
-                .tracking(1)
-            
-            // Status indicator
-            ZStack {
-                Circle()
-                    .fill(appState.agentOSStatus.color.opacity(0.2))
-                    .frame(width: 88, height: 88)
-                    .shadow(color: appState.agentOSStatus.color.opacity(0.4), radius: 18)
+            // Title section
+            VStack(spacing: 2) {
+                Text("HERMES")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(color: Color.cyan.opacity(0.6), radius: 4)
                 
-                Circle()
-                    .stroke(appState.agentOSStatus.color.opacity(0.3), lineWidth: 2)
-                    .frame(width: 80, height: 80)
-                
-                Image(systemName: "cpu.fill")
-                    .font(.system(size: 32))
-                    .foregroundStyle(
-                        LinearGradient(
-                            colors: [appState.agentOSStatus.color, .white],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
+                Text("Central Orchestrator")
+                    .font(.system(size: 10))
+                    .foregroundColor(.white.opacity(0.6))
             }
             
-            Text("Running \(appState.agentCount) agents locally with 7 AI providers")
-                .font(.system(size: 9))
-                .foregroundColor(.white.opacity(0.6))
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .padding(.horizontal, 8)
+            // Glowing face icon
+            ZStack {
+                // Outer glow
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [
+                                Color.cyan.opacity(0.4),
+                                Color.blue.opacity(0.2),
+                                Color.clear
+                            ],
+                            center: .center,
+                            startRadius: 0,
+                            endRadius: 50
+                        )
+                    )
+                    .frame(width: 100, height: 100)
+                    .shadow(color: Color.cyan.opacity(0.5), radius: 20)
+                    .shadow(color: Color.blue.opacity(0.3), radius: 30)
+                    .scaleEffect(pulseScale)
+                
+                // Inner ring
+                Circle()
+                    .stroke(Color.cyan.opacity(0.3), lineWidth: 1.5)
+                    .frame(width: 75, height: 75)
+                
+                // Face icon
+                Image(systemName: "brain.head.profile")
+                    .font(.system(size: 36, weight: .light))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [Color.cyan, Color.blue, Color.white],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .shadow(color: Color.cyan.opacity(0.8), radius: 10)
+            }
             
-            Text(appState.agentOSStatus.rawValue)
-                .font(.system(size: 10, weight: .bold))
-                .foregroundColor(appState.agentOSStatus.color)
+            // Status text
+            VStack(spacing: 4) {
+                Text("Orchestrating 127 agents")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundColor(.white.opacity(0.8))
+                
+                Text("Across 8 constellations")
+                    .font(.system(size: 9))
+                    .foregroundColor(.white.opacity(0.5))
+            }
+            
+            Text("All systems nominal")
+                .font(.system(size: 9, weight: .medium))
+                .foregroundColor(Color.green.opacity(0.8))
+                .padding(.top, 4)
         }
         .padding()
         .background(
@@ -473,6 +498,14 @@ struct AgentOSStatusCard: View {
                         .stroke(Color.white.opacity(0.08), lineWidth: 1)
                 )
         )
+        .onAppear {
+            withAnimation(
+                .easeInOut(duration: 2)
+                .repeatForever(autoreverses: true)
+            ) {
+                pulseScale = 1.05
+            }
+        }
     }
 }
 

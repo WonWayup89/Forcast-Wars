@@ -297,12 +297,17 @@ struct ConstellationNodePremium: View {
                 }
                 .scaleEffect(pulseScale)
                 
-                // Labels
-                VStack(spacing: 2) {
+                // Labels - match reference: NAME / CONSTELLATION / subtitle
+                VStack(spacing: 1) {
                     Text(name)
-                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .font(.system(size: 10, weight: .bold, design: .rounded))
                         .foregroundColor(.white)
-                        .shadow(color: color.opacity(0.5), radius: 4)
+                        .shadow(color: color.opacity(0.5), radius: 3)
+                    
+                    Text("CONSTELLATION")
+                        .font(.system(size: 10, weight: .bold, design: .rounded))
+                        .foregroundColor(color.opacity(0.9))
+                        .shadow(color: color.opacity(0.4), radius: 3)
                     
                     Text(subtitle)
                         .font(.system(size: 9))
@@ -344,40 +349,53 @@ struct AnimatedConnectionLine: View {
     
     var body: some View {
         ZStack {
-            // Base line (faint) - high quality dashed line
+            // Base line (subtle glow underneath)
             Path { path in
                 path.move(to: from)
                 path.addLine(to: to)
             }
             .stroke(
-                color.opacity(0.2),
+                color.opacity(0.15),
+                style: StrokeStyle(
+                    lineWidth: 3,
+                    lineCap: .round,
+                    lineJoin: .round
+                )
+            )
+            .shadow(color: color.opacity(0.4), radius: 6, x: 0, y: 0)
+            
+            // Dashed guide line
+            Path { path in
+                path.move(to: from)
+                path.addLine(to: to)
+            }
+            .stroke(
+                color.opacity(0.25),
                 style: StrokeStyle(
                     lineWidth: 1,
                     lineCap: .round,
                     lineJoin: .round,
-                    dash: [4, 4],
+                    dash: [3, 6],
                     dashPhase: 0
                 )
             )
             
-            // Animated gradient line with high quality stroke
+            // Animated glowing beam
             Path { path in
                 path.move(to: from)
                 path.addLine(to: to)
             }
             .trim(from: 0, to: progress)
             .stroke(
-                LinearGradient(
-                    colors: [color.opacity(0), color, color.opacity(0)],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                ),
+                color.opacity(0.8),
                 style: StrokeStyle(
                     lineWidth: 2,
                     lineCap: .round,
                     lineJoin: .round
                 )
             )
+            .shadow(color: color.opacity(0.8), radius: 8, x: 0, y: 0)
+            .shadow(color: color.opacity(0.4), radius: 16, x: 0, y: 0)
             
             // Traveling particle
             if animated {
