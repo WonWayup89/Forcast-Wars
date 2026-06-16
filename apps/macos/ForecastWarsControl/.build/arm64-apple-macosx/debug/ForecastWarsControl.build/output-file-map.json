@@ -149,6 +149,13 @@
     "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentsView.swiftdeps",
     "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentsView.dia"
   },
+  "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/ConstellationView.swift": {
+    "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ConstellationView.d",
+    "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ConstellationView.swift.o",
+    "swiftmodule": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ConstellationView~partial.swiftmodule",
+    "swift-dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ConstellationView.swiftdeps",
+    "diagnostics": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ConstellationView.dia"
+  },
   "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/DebatesView.swift": {
     "dependencies": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatesView.d",
     "object": "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatesView.swift.o",

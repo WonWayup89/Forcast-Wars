@@ -10,11 +10,23 @@ enum FWColors {
         endPoint: .bottom
     )
     
-    // Accents
+    // Accents - Constellation Dashboard
     static let cyan = Color(hex: "#22d3ee")
     static let cyanGlow = Color(hex: "#67e8f9")
     static let violet = Color(hex: "#8b5cf6")
     static let violetGlow = Color(hex: "#c4b5fd")
+    static let purple = Color(hex: "#a855f7")
+    static let purpleGlow = Color(hex: "#d8b4fe")
+    static let gold = Color(hex: "#fbbf24")
+    static let goldGlow = Color(hex: "#fde68a")
+    static let orange = Color(hex: "#f97316")
+    static let orangeGlow = Color(hex: "#fdba74")
+    static let green = Color(hex: "#22c55e")
+    static let greenGlow = Color(hex: "#86efac")
+    static let blue = Color(hex: "#3b82f6")
+    static let blueGlow = Color(hex: "#93c5fd")
+    static let pink = Color(hex: "#ec4899")
+    static let pinkGlow = Color(hex: "#fbcfe8")
     
     // Semantic
     static let success = Color(hex: "#10b981")
@@ -34,17 +46,22 @@ enum FWColors {
     static let glassBorderHover = Color.white.opacity(0.15)
     
     // Gradients
-    static let cyanGradient = LinearGradient(
-        colors: [cyan, cyanGlow],
-        startPoint: .leading,
-        endPoint: .trailing
-    )
+    static let cyanGradient = LinearGradient(colors: [cyan, cyanGlow], startPoint: .leading, endPoint: .trailing)
+    static let violetGradient = LinearGradient(colors: [violet, violetGlow], startPoint: .leading, endPoint: .trailing)
+    static let purpleGradient = LinearGradient(colors: [purple, purpleGlow], startPoint: .leading, endPoint: .trailing)
+    static let goldGradient = LinearGradient(colors: [gold, goldGlow], startPoint: .leading, endPoint: .trailing)
+    static let orangeGradient = LinearGradient(colors: [orange, orangeGlow], startPoint: .leading, endPoint: .trailing)
+    static let greenGradient = LinearGradient(colors: [green, greenGlow], startPoint: .leading, endPoint: .trailing)
+    static let blueGradient = LinearGradient(colors: [blue, blueGlow], startPoint: .leading, endPoint: .trailing)
+    static let pinkGradient = LinearGradient(colors: [pink, pinkGlow], startPoint: .leading, endPoint: .trailing)
     
-    static let violetGradient = LinearGradient(
-        colors: [violet, violetGlow],
-        startPoint: .leading,
-        endPoint: .trailing
-    )
+    // Constellation colors
+    static let researchConstellation = purple
+    static let intelligenceConstellation = green
+    static let debateConstellation = orange
+    static let contentConstellation = blue
+    static let strategyConstellation = gold
+    static let operationsConstellation = pink
 }
 
 extension Color {
