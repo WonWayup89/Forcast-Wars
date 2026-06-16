@@ -202,19 +202,19 @@ struct PremiumConstellationMap: View {
     @State private var selectedConstellation: String? = nil
     
     let constellations: [ConstellationData] = [
-        ConstellationData(name: "RESEARCH", subtitle: "24 Agents", icon: "magnifyingglass", color: .purple, angle: 210, distance: 200, agentCount: 24),
-        ConstellationData(name: "INTELLIGENCE", subtitle: "18 Agents", icon: "brain.head.profile", color: .green, angle: 330, distance: 180, agentCount: 18),
-        ConstellationData(name: "DEBATE", subtitle: "14 Active", icon: "bubble.left.and.bubble.right", color: .orange, angle: 30, distance: 160, agentCount: 14),
-        ConstellationData(name: "CONTENT", subtitle: "22 Agents", icon: "doc.text", color: .blue, angle: 90, distance: 220, agentCount: 22),
-        ConstellationData(name: "STRATEGY", subtitle: "16 Agents", icon: "chess", color: .yellow, angle: 150, distance: 190, agentCount: 16),
-        ConstellationData(name: "OPERATIONS", subtitle: "19 Agents", icon: "gearshape.2", color: .pink, angle: 270, distance: 170, agentCount: 19)
+        ConstellationData(name: "RESEARCH", subtitle: "24 Agents", icon: "magnifyingglass", color: .purple, angle: 210, distance: 280, agentCount: 24),
+        ConstellationData(name: "INTELLIGENCE", subtitle: "18 Agents", icon: "brain.head.profile", color: .green, angle: 330, distance: 240, agentCount: 18),
+        ConstellationData(name: "DEBATE", subtitle: "14 Active", icon: "bubble.left.and.bubble.right", color: .orange, angle: 45, distance: 200, agentCount: 14),
+        ConstellationData(name: "CONTENT", subtitle: "22 Agents", icon: "doc.text", color: .blue, angle: 90, distance: 300, agentCount: 22),
+        ConstellationData(name: "STRATEGY", subtitle: "16 Agents", icon: "chess", color: .yellow, angle: 150, distance: 260, agentCount: 16),
+        ConstellationData(name: "OPERATIONS", subtitle: "19 Agents", icon: "gearshape.2", color: .pink, angle: 270, distance: 230, agentCount: 19)
     ]
     
     var body: some View {
         GeometryReader { geometry in
             ZStack {
                 // Subtle grid overlay
-                ConstellationGrid()
+                PremiumConstellationGrid()
                     .opacity(0.1)
                 
                 let center = CGPoint(x: geometry.size.width / 2, y: geometry.size.height / 2)
@@ -233,8 +233,8 @@ struct PremiumConstellationMap: View {
                     )
                 }
                 
-                // HERMES Core (center)
-                HERMESCorePremium(size: min(geometry.size.width, geometry.size.height) * 0.12, pulse: true)
+                // HERMES Core Hero (center) - larger size for hero effect
+                HERMESCorePremium(size: min(geometry.size.width, geometry.size.height) * 0.18, pulse: true)
                     .position(center)
                 
                 // Constellation nodes
@@ -261,11 +261,11 @@ struct PremiumConstellationMap: View {
     }
 }
 
-// MARK: - Constellation Grid
+// MARK: - Premium Constellation Grid
 
-struct ConstellationGrid: View {
+struct PremiumConstellationGrid: View {
     var body: some View {
-        Canvas { context, size in
+        Canvas(opaque: false, colorMode: .linear) { context, size in
             let spacing: CGFloat = 40
             
             // Horizontal lines

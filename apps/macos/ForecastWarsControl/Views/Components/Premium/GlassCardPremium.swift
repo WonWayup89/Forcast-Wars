@@ -183,8 +183,9 @@ struct StatusCardPremium: View {
             HStack(spacing: 12) {
                 if let icon = icon {
                     Image(systemName: icon)
-                        .font(.system(size: 14))
-                        .foregroundColor(color)
+                        .font(.system(size: 14, weight: .medium))
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(color)
                 }
                 
                 VStack(alignment: .leading, spacing: 2) {
@@ -208,10 +209,11 @@ struct StatusCardPremium: View {
                     RoundedRectangle(cornerRadius: 12)
                         .fill(Color.white.opacity(0.03))
                     
-                    // Color glow
+                    // Color glow - multi-layer for smoother appearance
                     RoundedRectangle(cornerRadius: 12)
                         .stroke(color.opacity(isHovered ? 0.6 : 0.3), lineWidth: 1)
-                        .shadow(color: color.opacity(isHovered ? 0.4 : 0.2), radius: isHovered ? 12 : 6)
+                        .shadow(color: color.opacity(isHovered ? 0.5 : 0.25), radius: isHovered ? 10 : 5, x: 0, y: 0)
+                        .shadow(color: color.opacity(isHovered ? 0.3 : 0.15), radius: isHovered ? 16 : 8, x: 0, y: 0)
                 }
             )
         }

@@ -413,10 +413,10 @@ struct BottomBarView: View {
             // Recent Events
             BottomPanel(title: "RECENT EVENTS", action: "View All") {
                 VStack(alignment: .leading, spacing: 10) {
-                    EventRow(text: "New agent 'Hypatia' created", time: "2m ago")
-                    EventRow(text: "Debate 'Elon Mars Colony' resolved", time: "5m ago")
-                    EventRow(text: "Memory archived: 1.2K insights", time: "8m ago")
-                    EventRow(text: "New constellation node activated", time: "10m ago")
+                    EventRow(icon: "person.badge.plus", text: "New agent 'Hypatia' created", time: "2m ago", color: .cyan)
+                    EventRow(icon: "checkmark.circle", text: "Debate 'Elon Mars Colony' resolved", time: "5m ago", color: .green)
+                    EventRow(icon: "archivebox", text: "Memory archived: 1.2K insights", time: "8m ago", color: .blue)
+                    EventRow(icon: "star.fill", text: "New constellation node activated", time: "10m ago", color: .purple)
                 }
             }
             .frame(width: 260)

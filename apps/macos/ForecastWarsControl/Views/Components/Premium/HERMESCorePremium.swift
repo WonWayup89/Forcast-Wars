@@ -10,126 +10,147 @@ struct HERMESCorePremium: View {
     @State private var rotation2: Double = 0
     @State private var rotation3: Double = 0
     @State private var pulseScale: CGFloat = 1.0
-    @State private var coreGlow: CGFloat = 20
+    @State private var coreGlow: CGFloat = 25
     
-    private var ring1Size: CGFloat { size * 1.5 }
-    private var ring2Size: CGFloat { size * 1.2 }
-    private var ring3Size: CGFloat { size * 0.9 }
-    private var coreSize: CGFloat { size * 0.4 }
+    private var ring1Size: CGFloat { size * 1.8 }
+    private var ring2Size: CGFloat { size * 1.4 }
+    private var ring3Size: CGFloat { size * 1.0 }
+    private var coreSize: CGFloat { size * 0.5 }
     
     var body: some View {
         ZStack {
-            // Outer rotating ring (slowest)
+            // Outer rotating ring (slowest) - cyan glow
             RotatingRing(
                 size: ring1Size,
-                color: Color.cyan.opacity(0.3),
-                lineWidth: 1,
+                color: Color.cyan.opacity(0.4),
+                lineWidth: 1.5,
                 rotation: rotation1,
+                segments: 16,
+                gapAngle: 12
+            )
+            
+            // Middle rotating ring (medium speed, opposite direction) - purple
+            RotatingRing(
+                size: ring2Size,
+                color: Color.purple.opacity(0.6),
+                lineWidth: 2.5,
+                rotation: rotation2,
                 segments: 12,
                 gapAngle: 15
             )
             
-            // Middle rotating ring (medium speed, opposite direction)
+            // Inner rotating ring (fastest) - bright cyan
             RotatingRing(
-                size: ring2Size,
-                color: Color.purple.opacity(0.5),
+                size: ring3Size,
+                color: Color.cyan.opacity(0.8),
                 lineWidth: 2,
-                rotation: rotation2,
+                rotation: rotation3,
                 segments: 8,
                 gapAngle: 20
             )
             
-            // Inner rotating ring (fastest)
-            RotatingRing(
-                size: ring3Size,
-                color: Color.cyan.opacity(0.6),
-                lineWidth: 1.5,
-                rotation: rotation3,
-                segments: 6,
-                gapAngle: 25
-            )
-            
-            // Radial glow from center
+            // Strong radial glow from center - extended for hero effect
             RadialGradient(
                 colors: [
-                    Color.cyan.opacity(0.4),
-                    Color.purple.opacity(0.2),
+                    Color.cyan.opacity(0.5),
+                    Color.blue.opacity(0.3),
+                    Color.purple.opacity(0.15),
                     Color.clear
                 ],
                 center: .center,
                 startRadius: 0,
-                endRadius: size
+                endRadius: size * 1.5
             )
-            .frame(width: size * 2, height: size * 2)
+            .frame(width: size * 3, height: size * 3)
             .scaleEffect(pulseScale)
             
-            // Central orb
+            // Central hero orb
             ZStack {
-                // Outer glow
+                // Extended outer glow for hero effect
                 Circle()
                     .fill(
                         RadialGradient(
                             colors: [
                                 Color.cyan.opacity(0.8),
-                                Color.cyan.opacity(0.3),
+                                Color.cyan.opacity(0.4),
+                                Color.blue.opacity(0.2),
                                 Color.clear
                             ],
                             center: .center,
                             startRadius: 0,
-                            endRadius: coreSize
+                            endRadius: coreSize * 2
                         )
                     )
-                    .frame(width: coreSize * 3, height: coreSize * 3)
-                    .shadow(color: Color.cyan, radius: coreGlow)
+                    .frame(width: coreSize * 4, height: coreSize * 4)
+                    .shadow(color: Color.cyan.opacity(0.9), radius: coreGlow)
+                    .shadow(color: Color.blue.opacity(0.6), radius: coreGlow * 1.5)
+                    .shadow(color: Color.cyan.opacity(0.3), radius: coreGlow * 2.5)
                 
-                // Core circle
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                Color.white,
-                                Color.cyan,
-                                Color.blue
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(width: coreSize, height: coreSize)
-                    .shadow(color: Color.cyan, radius: 15)
-                    .shadow(color: Color.cyan.opacity(0.5), radius: 30)
-                
-                // Inner highlight
+                // Core circle with bright gradient
                 Circle()
                     .fill(
                         RadialGradient(
                             colors: [
-                                Color.white.opacity(0.8),
+                                Color.white,
+                                Color.cyan.opacity(0.9),
+                                Color.blue.opacity(0.7)
+                            ],
+                            center: .center,
+                            startRadius: 0,
+                            endRadius: coreSize * 0.6
+                        )
+                    )
+                    .frame(width: coreSize, height: coreSize)
+                    // Strong multi-layer shadow for hero glow
+                    .shadow(color: Color.white.opacity(0.9), radius: 15, x: 0, y: 0)
+                    .shadow(color: Color.cyan.opacity(0.8), radius: 30, x: 0, y: 0)
+                    .shadow(color: Color.blue.opacity(0.5), radius: 50, x: 0, y: 0)
+                
+                // Face/Profile icon inside core
+                Image(systemName: "person.crop.circle.fill")
+                    .font(.system(size: coreSize * 0.5, weight: .medium))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(Color.cyan.opacity(0.9))
+                    .shadow(color: Color.white.opacity(0.8), radius: 4)
+                
+                // Inner highlight for depth
+                Circle()
+                    .fill(
+                        RadialGradient(
+                            colors: [
+                                Color.white.opacity(0.9),
+                                Color.white.opacity(0.3),
                                 Color.clear
                             ],
                             center: .topLeading,
                             startRadius: 0,
-                            endRadius: coreSize * 0.5
+                            endRadius: coreSize * 0.4
                         )
                     )
-                    .frame(width: coreSize * 0.8, height: coreSize * 0.8)
+                    .frame(width: coreSize * 0.7, height: coreSize * 0.7)
             }
             .scaleEffect(pulseScale)
             
-            // Label below core
-            VStack(spacing: 4) {
+            // Hero labels - positioned like reference
+            VStack(spacing: 3) {
                 Text("HERMES")
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundColor(.white)
-                    .shadow(color: Color.cyan, radius: 8)
+                    .shadow(color: Color.cyan.opacity(0.8), radius: 10, x: 0, y: 0)
+                    .shadow(color: Color.blue.opacity(0.5), radius: 20, x: 0, y: 0)
                 
                 Text("Orchestrator Core")
-                    .font(.system(size: 10))
-                    .foregroundColor(.white.opacity(0.6))
+                    .font(.system(size: 11))
+                    .foregroundColor(.white.opacity(0.7))
+                
+                Text("100%")
+                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .foregroundColor(.cyan)
+                    .shadow(color: Color.cyan.opacity(0.6), radius: 6)
             }
-            .offset(y: size * 0.9)
+            .offset(y: size * 1.1)
         }
-        .frame(width: size * 2, height: size * 2.5)
+        .frame(width: size * 2.5, height: size * 3)
         .onAppear {
             startAnimations()
         }
@@ -184,7 +205,10 @@ struct RotatingRing: View {
     let gapAngle: Double
     
     var body: some View {
-        Canvas { context, _ in
+        Canvas(opaque: false, colorMode: .linear) { context, _ in
+            // Enable high quality rendering
+            context.addFilter(.luminanceToAlpha)
+            
             let center = CGPoint(x: size / 2, y: size / 2)
             let radius = (size - lineWidth) / 2
             
@@ -192,6 +216,7 @@ struct RotatingRing: View {
                 let startAngle = Double(i) * (360.0 / Double(segments)) + rotation
                 let endAngle = startAngle + (360.0 / Double(segments)) - gapAngle
                 
+                // Use high precision arc rendering with antialiasing
                 let path = Path { path in
                     path.addArc(
                         center: center,
@@ -202,10 +227,11 @@ struct RotatingRing: View {
                     )
                 }
                 
+                // Use smooth stroke with precise line width
                 context.stroke(
                     path,
                     with: .color(color),
-                    lineWidth: lineWidth
+                    lineWidth: max(lineWidth, 1.0)
                 )
             }
         }
@@ -233,19 +259,22 @@ struct ConstellationNodePremium: View {
             VStack(spacing: 8) {
                 // Node circle
                 ZStack {
-                    // Outer glow ring
+                    // Outer glow ring with high quality stroke
                     Circle()
                         .stroke(color.opacity(glowOpacity), lineWidth: 2)
                         .frame(width: 56, height: 56)
-                        .shadow(color: color, radius: isHovered ? 20 : 10)
+                        // Multi-layer shadow for smoother glow
+                        .shadow(color: color.opacity(0.8), radius: isHovered ? 16 : 8, x: 0, y: 0)
+                        .shadow(color: color.opacity(0.4), radius: isHovered ? 24 : 12, x: 0, y: 0)
                     
-                    // Glow fill
+                    // Glow fill with smoother gradient
                     Circle()
                         .fill(
                             RadialGradient(
                                 colors: [
-                                    color.opacity(0.4),
-                                    color.opacity(0.1),
+                                    color.opacity(0.5),
+                                    color.opacity(0.2),
+                                    color.opacity(0.05),
                                     Color.clear
                                 ],
                                 center: .center,
@@ -260,10 +289,11 @@ struct ConstellationNodePremium: View {
                         .fill(Color.black.opacity(0.6))
                         .frame(width: 44, height: 44)
                     
-                    // Icon
+                    // Icon - use hierarchical rendering for best quality
                     Image(systemName: icon)
-                        .font(.system(size: 20))
-                        .foregroundColor(color)
+                        .font(.system(size: 20, weight: .semibold, design: .rounded))
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(color)
                 }
                 .scaleEffect(pulseScale)
                 
@@ -314,14 +344,23 @@ struct AnimatedConnectionLine: View {
     
     var body: some View {
         ZStack {
-            // Base line (faint)
+            // Base line (faint) - high quality dashed line
             Path { path in
                 path.move(to: from)
                 path.addLine(to: to)
             }
-            .stroke(color.opacity(0.2), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+            .stroke(
+                color.opacity(0.2),
+                style: StrokeStyle(
+                    lineWidth: 1,
+                    lineCap: .round,
+                    lineJoin: .round,
+                    dash: [4, 4],
+                    dashPhase: 0
+                )
+            )
             
-            // Animated gradient line
+            // Animated gradient line with high quality stroke
             Path { path in
                 path.move(to: from)
                 path.addLine(to: to)
@@ -333,7 +372,11 @@ struct AnimatedConnectionLine: View {
                     startPoint: .leading,
                     endPoint: .trailing
                 ),
-                lineWidth: 2
+                style: StrokeStyle(
+                    lineWidth: 2,
+                    lineCap: .round,
+                    lineJoin: .round
+                )
             )
             
             // Traveling particle

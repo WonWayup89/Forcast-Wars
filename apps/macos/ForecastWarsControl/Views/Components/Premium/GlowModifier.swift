@@ -14,8 +14,11 @@ struct GlowModifier: ViewModifier {
     
     func body(content: Content) -> some View {
         content
+            // Multi-layer shadow for smoother, more realistic glow
+            .shadow(color: color.opacity(opacity * 0.8 * pulseOpacity), radius: radius * 0.5 * pulseScale, x: 0, y: 0)
             .shadow(color: color.opacity(opacity * pulseOpacity), radius: radius * pulseScale, x: 0, y: 0)
-            .shadow(color: color.opacity(opacity * 0.5 * pulseOpacity), radius: radius * 2 * pulseScale, x: 0, y: 0)
+            .shadow(color: color.opacity(opacity * 0.5 * pulseOpacity), radius: radius * 1.5 * pulseScale, x: 0, y: 0)
+            .shadow(color: color.opacity(opacity * 0.25 * pulseOpacity), radius: radius * 2.5 * pulseScale, x: 0, y: 0)
             .onAppear {
                 if animated {
                     withAnimation(

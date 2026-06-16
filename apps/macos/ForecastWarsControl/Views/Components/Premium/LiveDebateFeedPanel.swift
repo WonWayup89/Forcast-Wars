@@ -132,6 +132,8 @@ struct ActiveDebateCard: View {
                     Spacer()
                     
                     Image(systemName: "arrow.right")
+                        .font(.system(size: 12, weight: .semibold))
+                        .symbolRenderingMode(.hierarchical)
                 }
                 .foregroundColor(.white)
                 .padding(.horizontal, 14)
@@ -169,8 +171,9 @@ struct AgentPreview: View {
                     .shadow(color: color, radius: 8)
                 
                 Image(systemName: "person.fill")
-                    .font(.system(size: 16))
-                    .foregroundColor(color)
+                    .font(.system(size: 16, weight: .medium))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(color)
             }
             
             VStack(alignment: .leading, spacing: 2) {
@@ -258,8 +261,9 @@ struct ArgumentRow: View {
             
             // Icon
             Image(systemName: iconForAction(action))
-                .font(.system(size: 10))
-                .foregroundColor(color)
+                .font(.system(size: 10, weight: .medium))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(color)
                 .frame(width: 16)
             
             // Text
@@ -298,8 +302,9 @@ struct EmptyDebateStatePremium: View {
     var body: some View {
         VStack(spacing: 16) {
             Image(systemName: "bubble.left.and.bubble.right")
-                .font(.system(size: 40))
-                .foregroundColor(.white.opacity(0.2))
+                .font(.system(size: 40, weight: .light))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(Color.white.opacity(0.2))
             
             Text("No Active Debates")
                 .font(.system(size: 14, weight: .medium))
@@ -339,8 +344,9 @@ struct AgentCommunicationsPanel: View {
                     
                     Button(action: { onClose?() }) {
                         Image(systemName: "xmark")
-                            .font(.system(size: 10))
-                            .foregroundColor(.white.opacity(0.5))
+                            .font(.system(size: 10, weight: .medium))
+                            .symbolRenderingMode(.hierarchical)
+                            .foregroundStyle(Color.white.opacity(0.5))
                     }
                     .buttonStyle(.plain)
                 }
@@ -399,8 +405,9 @@ struct CommunicationRow: View {
                     .frame(width: 8, height: 8)
                 
                 Image(systemName: "arrow.down")
-                    .font(.system(size: 8))
-                    .foregroundColor(.white.opacity(0.3))
+                    .font(.system(size: 8, weight: .medium))
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(Color.white.opacity(0.3))
                 
                 Circle()
                     .fill(.white.opacity(0.5))
@@ -416,8 +423,9 @@ struct CommunicationRow: View {
                         .foregroundColor(message.color)
                     
                     Image(systemName: "arrow.right")
-                        .font(.system(size: 8))
-                        .foregroundColor(.white.opacity(0.4))
+                        .font(.system(size: 8, weight: .medium))
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(Color.white.opacity(0.4))
                     
                     Text(message.to)
                         .font(.system(size: 11, weight: .medium))

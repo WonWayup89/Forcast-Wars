@@ -60,6 +60,9 @@ struct StarfieldBackground: View {
                 
                 // Stars layer with parallax
                 Canvas { context, size in
+                    // Configure high quality rendering
+                    context.addFilter(.luminanceToAlpha)
+                    
                     for star in stars {
                         // Apply parallax based on mouse position and depth
                         var parallaxX: CGFloat = 0
@@ -85,20 +88,21 @@ struct StarfieldBackground: View {
                         let rect = CGRect(
                             x: x - star.size / 2,
                             y: y - star.size / 2,
-                            width: star.size,
-                            height: star.size
+                            width: max(star.size, 1.0),
+                            height: max(star.size, 1.0)
                         )
                         
                         if star.size > 1.5 {
-                            // Larger stars get a glow effect
-                            let glowRect = rect.insetBy(dx: -star.size, dy: -star.size)
+                            // Larger stars get a glow effect - use radial gradient for smoother glow
+                            let glowRect = rect.insetBy(dx: -star.size * 1.5, dy: -star.size * 1.5)
                             let glowPath = Path(ellipseIn: glowRect)
                             context.fill(
                                 glowPath,
-                                with: .color(star.color.opacity(starOpacity * 0.3))
+                                with: .color(star.color.opacity(starOpacity * 0.25))
                             )
                         }
                         
+                        // Use high precision star rendering
                         let starPath = Path(ellipseIn: rect)
                         context.fill(
                             starPath,
@@ -106,20 +110,23 @@ struct StarfieldBackground: View {
                         )
                     }
                     
-                    // Draw shooting stars
+                    // Draw shooting stars with high quality line rendering
                     for shootingStar in shootingStars {
+                        // Calculate tail position
+                        let tailX = shootingStar.x - shootingStar.length * cos(shootingStar.angle)
+                        let tailY = shootingStar.y - shootingStar.length * sin(shootingStar.angle)
+                        
+                        // Create smooth gradient path for shooting star
                         let path = Path { path in
-                            path.move(to: CGPoint(
-                                x: shootingStar.x - shootingStar.length * cos(shootingStar.angle),
-                                y: shootingStar.y - shootingStar.length * sin(shootingStar.angle)
-                            ))
+                            path.move(to: CGPoint(x: tailX, y: tailY))
                             path.addLine(to: CGPoint(x: shootingStar.x, y: shootingStar.y))
                         }
                         
+                        // Use high quality stroke with round caps for smooth line ends
                         context.stroke(
                             path,
                             with: .color(.white.opacity(shootingStar.opacity)),
-                            lineWidth: shootingStar.width
+                            lineWidth: max(shootingStar.width, 1.0)
                         )
                         
                         // Head glow

@@ -11,7 +11,7 @@ struct ConstellationView: View {
             
             // Right: Side Panels
             VStack(spacing: 16) {
-                LiveDebateFeedPanel()
+                LiveDebateFeedPanel(onViewAllDebates: nil, onEnterDebate: nil)
                     .frame(height: 380)
                 
                 LegacyAgentCommunicationsPanel()

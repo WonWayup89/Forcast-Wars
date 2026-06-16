@@ -75,7 +75,7 @@ struct ActiveTasksPanel: View {
             
             // Task list
             VStack(spacing: 8) {
-                TaskRow(
+                SystemTaskRow(
                     icon: "play.fill",
                     name: "Debate Moderation",
                     detail: "AGI before 2032",
@@ -83,7 +83,7 @@ struct ActiveTasksPanel: View {
                     color: .cyan
                 )
                 
-                TaskRow(
+                SystemTaskRow(
                     icon: "magnifyingglass",
                     name: "Evidence Gathering",
                     detail: "Quantum Computing",
@@ -91,7 +91,7 @@ struct ActiveTasksPanel: View {
                     color: .green
                 )
                 
-                TaskRow(
+                SystemTaskRow(
                     icon: "doc.text",
                     name: "Content Generation",
                     detail: "Debate Summary",
@@ -99,7 +99,7 @@ struct ActiveTasksPanel: View {
                     color: .blue
                 )
                 
-                TaskRow(
+                SystemTaskRow(
                     icon: "brain",
                     name: "Memory Consolidation",
                     detail: "Agent Learning",
@@ -115,7 +115,7 @@ struct ActiveTasksPanel: View {
 
 // MARK: - Task Row
 
-struct TaskRow: View {
+struct SystemTaskRow: View {
     let icon: String
     let name: String
     let detail: String
@@ -278,7 +278,14 @@ struct Sparkline: View {
             }
             .stroke(
                 color,
-                style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round)
+                style: StrokeStyle(
+                    lineWidth: 1.5,
+                    lineCap: .round,
+                    lineJoin: .round,
+                    miterLimit: 10,
+                    dash: [],
+                    dashPhase: 0
+                )
             )
             .overlay(
                 // Gradient fill under the line

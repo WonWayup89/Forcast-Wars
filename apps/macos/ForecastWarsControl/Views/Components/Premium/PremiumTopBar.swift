@@ -103,7 +103,8 @@ struct LogoSection: View {
                     .shadow(color: Color.cyan.opacity(0.3), radius: 10)
                 
                 Image(systemName: "sparkles")
-                    .font(.system(size: 18, weight: .medium))
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .symbolRenderingMode(.hierarchical)
                     .foregroundStyle(
                         LinearGradient(
                             colors: [.cyan, .white],
@@ -143,8 +144,9 @@ struct SearchBar: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 14))
-                .foregroundColor(isFocused ? .cyan : .white.opacity(0.45))
+                .font(.system(size: 14, weight: .medium))
+                .symbolRenderingMode(.hierarchical)
+                .foregroundStyle(isFocused ? Color.cyan : Color.white.opacity(0.45))
             
             TextField("Search agents, topics, or tasks...", text: $text)
                 .textFieldStyle(.plain)
@@ -154,8 +156,9 @@ struct SearchBar: View {
             if !text.isEmpty {
                 Button(action: { text = "" }) {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 12))
-                        .foregroundColor(.white.opacity(0.45))
+                        .font(.system(size: 12, weight: .medium))
+                        .symbolRenderingMode(.hierarchical)
+                        .foregroundStyle(Color.white.opacity(0.45))
                 }
                 .buttonStyle(.plain)
             }
