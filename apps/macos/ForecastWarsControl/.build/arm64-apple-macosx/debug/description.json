@@ -104,6 +104,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentConstellationDashboard.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentsView.swift"
         },
         {
@@ -125,10 +129,6 @@
         {
           "kind" : "file",
           "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift"
-        },
-        {
-          "kind" : "file",
-          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/SidebarView.swift"
         },
         {
           "kind" : "file",
@@ -163,13 +163,13 @@
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/GlassCard.swift.o",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LiveBadge.swift.o",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/MessageBubble.swift.o",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentConstellationDashboard.swift.o",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentsView.swift.o",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/ConstellationView.swift.o",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/DebatesView.swift.o",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/LeaderboardView.swift.o",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/OverviewView.swift.o",
-        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SettingsView.swift.o",
-        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SidebarView.swift.o"
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SettingsView.swift.o"
       ],
       "otherArguments" : [
         "-target",
@@ -305,6 +305,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentConstellationDashboard.swift.o"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentsView.swift.o"
         },
         {
@@ -326,10 +330,6 @@
         {
           "kind" : "file",
           "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SettingsView.swift.o"
-        },
-        {
-          "kind" : "file",
-          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SidebarView.swift.o"
         },
         {
           "kind" : "file",
@@ -358,13 +358,13 @@
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/GlassCard.swift",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/LiveBadge.swift",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/MessageBubble.swift",
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentConstellationDashboard.swift",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentsView.swift",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/ConstellationView.swift",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/DebatesView.swift",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/LeaderboardView.swift",
         "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/OverviewView.swift",
-        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift",
-        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/SidebarView.swift"
+        "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift"
       ],
       "tempsPath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build",
       "wholeModuleOptimization" : false
@@ -401,13 +401,13 @@
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/GlassCard.swift",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/LiveBadge.swift",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Components/MessageBubble.swift",
+      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentConstellationDashboard.swift",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentsView.swift",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/ConstellationView.swift",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/DebatesView.swift",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/LeaderboardView.swift",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/OverviewView.swift",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift",
-      "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/SidebarView.swift",
       "-I",
       "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/Modules",
       "-target",
@@ -582,6 +582,10 @@
         },
         {
           "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentConstellationDashboard.swift"
+        },
+        {
+          "kind" : "file",
           "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/AgentsView.swift"
         },
         {
@@ -603,10 +607,6 @@
         {
           "kind" : "file",
           "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/Pages/SettingsView.swift"
-        },
-        {
-          "kind" : "file",
-          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/Views/SidebarView.swift"
         }
       ],
       "outputFilePath" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/sources"
@@ -625,6 +625,10 @@
         {
           "kind" : "file",
           "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentAvatar.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/AgentConstellationDashboard.swift.o"
         },
         {
           "kind" : "file",
@@ -713,10 +717,6 @@
         {
           "kind" : "file",
           "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SettingsView.swift.o"
-        },
-        {
-          "kind" : "file",
-          "name" : "/Users/purduelaw/CascadeProjects/Forcast-Wars/apps/macos/ForecastWarsControl/.build/arm64-apple-macosx/debug/ForecastWarsControl.build/SidebarView.swift.o"
         },
         {
           "kind" : "file",

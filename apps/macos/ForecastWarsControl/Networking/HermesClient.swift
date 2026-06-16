@@ -10,8 +10,16 @@ class HermesClient: ObservableObject {
     private var reconnectTimer: Timer?
     private var messageHandler: ((HermesMessage) -> Void)?
     
-    init(baseURL: String = "wss://arkheforecast-wars-production.up.railway.app") {
-        self.baseURL = baseURL
+    init(baseURL: String? = nil) {
+        // Priority: explicit parameter > env var > local daemon > production
+        if let explicitURL = baseURL {
+            self.baseURL = explicitURL
+        } else if let envURL = ProcessInfo.processInfo.environment["HERMES_WS_URL"] {
+            self.baseURL = envURL
+        } else {
+            // Default to local daemon for development
+            self.baseURL = "ws://localhost:8080"
+        }
     }
     
     func connect() async {

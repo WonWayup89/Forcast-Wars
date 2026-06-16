@@ -5,12 +5,17 @@ class SupabaseClient: ObservableObject {
     private let url: String
     private let anonKey: String
     
+    var isConfigured: Bool {
+        !anonKey.isEmpty && anonKey != ""
+    }
+    
     init(
         url: String = "https://kowzjzizubqsdnajsubd.supabase.co",
-        anonKey: String = ""
+        anonKey: String? = nil
     ) {
         self.url = url
-        self.anonKey = anonKey
+        // Try to load from environment or use provided key
+        self.anonKey = anonKey ?? ProcessInfo.processInfo.environment["SUPABASE_ANON_KEY"] ?? ""
     }
     
     // MARK: - Debates
@@ -68,17 +73,36 @@ class SupabaseClient: ObservableObject {
         return try JSONDecoder().decode([Agent].self, from: data)
     }
     
-    // MARK: - Realtime Subscriptions
+    // MARK: - Callback-based Fetch (for AppState)
     
-    func subscribeToDebates(update: @escaping ([DebateRoom]) -> Void) async {
-        // Realtime subscription using WebSocket
-        // This is a simplified version - full implementation would use Supabase's Realtime client
+    func fetchDebates(update: @escaping ([DebateRoom]) -> Void) async {
         do {
             let debates = try await fetchDebates()
             update(debates)
         } catch {
             print("Failed to fetch debates: \(error)")
+            update([])
         }
+    }
+    
+    func fetchAgents(update: @escaping ([Agent]) -> Void) async {
+        do {
+            let agents = try await fetchAgents()
+            update(agents)
+        } catch {
+            print("Failed to fetch agents: \(error)")
+            update([])
+        }
+    }
+    
+    // MARK: - Realtime Subscriptions
+    
+    func subscribeToDebates(update: @escaping ([DebateRoom]) -> Void) async {
+        // Initial fetch
+        await fetchDebates(update: update)
+        
+        // In a full implementation, this would establish a WebSocket connection
+        // to Supabase Realtime and listen for changes
     }
     
     func subscribeToMessages(debateRoomId: String, update: @escaping ([DebateMessage]) -> Void) async {
@@ -87,6 +111,7 @@ class SupabaseClient: ObservableObject {
             update(messages)
         } catch {
             print("Failed to fetch messages: \(error)")
+            update([])
         }
     }
     

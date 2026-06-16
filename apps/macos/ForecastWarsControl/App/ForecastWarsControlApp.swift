@@ -20,45 +20,49 @@ struct ContentView: View {
     @State private var selectedTab: SidebarTab = .constellation
     
     var body: some View {
-        HStack(spacing: 0) {
-            // Left Sidebar
-            NewSidebarView(selectedTab: $selectedTab)
-                .frame(width: 220)
+        ZStack {
+            BackgroundSpaceView()
             
-            // Main Content
-            VStack(spacing: 0) {
-                // Top Bar
-                TopBarView()
-                
-                // Main content area
-                ZStack {
-                    switch selectedTab {
-                    case .constellation:
-                        ConstellationView()
-                    case .debates:
-                        DebatesView()
-                    case .agents:
-                        AgentsView()
-                    case .memory:
-                        MemoryView()
-                    case .missions:
-                        MissionsView()
-                    case .vault:
-                        VaultView()
-                    case .analytics:
-                        AnalyticsView()
-                    case .settings:
-                        SettingsView()
+            switch selectedTab {
+            case .constellation:
+                AgentConstellationDashboard()
+            default:
+                // For other tabs, show placeholder with sidebar
+                HStack(spacing: 0) {
+                    NewSidebarView(selectedTab: $selectedTab)
+                        .frame(width: 220)
+                    
+                    VStack(spacing: 0) {
+                        TopBarView()
+                        
+                        ZStack {
+                            switch selectedTab {
+                            case .debates:
+                                DebatesView()
+                            case .agents:
+                                AgentsView()
+                            case .memory:
+                                MemoryView()
+                            case .missions:
+                                MissionsView()
+                            case .vault:
+                                VaultView()
+                            case .analytics:
+                                AnalyticsView()
+                            case .settings:
+                                SettingsView()
+                            default:
+                                AgentConstellationDashboard()
+                            }
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        
+                        BottomBarView()
+                            .frame(height: 180)
                     }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                
-                // Bottom Bar
-                BottomBarView()
-                    .frame(height: 180)
             }
         }
-        .background(FWColors.background)
     }
 }
 
@@ -424,11 +428,10 @@ struct BottomBarView: View {
             // Active Tasks
             BottomPanel(title: "ACTIVE TASKS", action: "View All") {
                 VStack(spacing: 8) {
-                    TaskRow(name: "Debate Moderation", topic: "AGI before 2032", progress: 0.78, color: FWColors.blue)
-                    TaskRow(name: "Evidence Gathering", topic: "Quantum Computing", progress: 0.81, color: FWColors.violet)
-                    TaskRow(name: "Content Generation", topic: "Debate Summary", progress: 0.92, color: FWColors.gold)
-                    TaskRow(name: "Memory Consolidation", topic: "Agent Learnings", progress: 0.45, color: FWColors.success)
-                    TaskRow(name: "Reputation Update", topic: "Agent Scoring", progress: 0.33, color: FWColors.purple)
+                    TaskRow(name: "Debate Moderation", detail: "AGI before 2032", progress: 0.78, color: .blue)
+                    TaskRow(name: "Evidence Gathering", detail: "Quantum Computing", progress: 0.81, color: .cyan)
+                    TaskRow(name: "Content Generation", detail: "Debate Summary", progress: 0.92, color: .green)
+                    TaskRow(name: "Memory Consolidation", detail: "Agent Learnings", progress: 0.45, color: .yellow)
                 }
             }
             .frame(width: 280)
@@ -436,15 +439,15 @@ struct BottomBarView: View {
             // System Activity
             BottomPanel(title: "SYSTEM ACTIVITY", action: "View All") {
                 VStack(spacing: 12) {
-                    // Sparkline chart
-                    ActivitySparkline()
+                    // Activity wave
+                    ActivityWave()
                         .frame(height: 60)
                     
-                    HStack(spacing: 20) {
-                        ActivityMetric(label: "Messages/min", value: "1,847")
-                        ActivityMetric(label: "Tokens/min", value: "2.4M")
-                        ActivityMetric(label: "Cost/min", value: "$0.87")
-                        ActivityMetric(label: "Success Rate", value: "98.6%")
+                    HStack {
+                        MetricMini(title: "Messages / min", value: "1,847")
+                        MetricMini(title: "Tokens / min", value: "2.4M")
+                        MetricMini(title: "Cost / min", value: "$0.87")
+                        MetricMini(title: "Success Rate", value: "98.6%")
                     }
                 }
             }
@@ -452,27 +455,14 @@ struct BottomBarView: View {
             
             // Recent Events
             BottomPanel(title: "RECENT EVENTS", action: "View All") {
-                VStack(spacing: 8) {
-                    EventRow(icon: "star.fill", color: FWColors.gold, text: "New agent 'Hypatia' created", time: "2m ago")
-                    EventRow(icon: "checkmark.circle.fill", color: FWColors.success, text: "Debate 'Elon Mars Colony' resolved", time: "5m ago")
-                    EventRow(icon: "archivebox.fill", color: FWColors.blue, text: "Memory archived: 1.2K insights", time: "8m ago")
-                    EventRow(icon: "plus.circle.fill", color: FWColors.violet, text: "New constellation node activated", time: "10m ago")
-                    EventRow(icon: "clock.fill", color: FWColors.textMuted, text: "System backup completed", time: "15m ago")
+                VStack(alignment: .leading, spacing: 10) {
+                    EventRow(text: "New agent 'Hypatia' created", time: "2m ago")
+                    EventRow(text: "Debate 'Elon Mars Colony' resolved", time: "5m ago")
+                    EventRow(text: "Memory archived: 1.2K insights", time: "8m ago")
+                    EventRow(text: "New constellation node activated", time: "10m ago")
                 }
             }
             .frame(width: 260)
-            
-            // Constellation Legend
-            BottomPanel(title: "CONSTELLATION LEGEND", action: nil) {
-                VStack(alignment: .leading, spacing: 8) {
-                    LegendItem(color: FWColors.cyan, icon: "sparkles", label: "Active Agent", desc: "Online & Processing")
-                    LegendItem(color: FWColors.violet, icon: "person.fill", label: "Debate Participant", desc: "Data-extraction")
-                    LegendItem(color: FWColors.gold, icon: "arrow.triangle.2.circlepath", label: "Task Execution", desc: "Running Task")
-                    LegendItem(color: FWColors.blue, icon: "circle.hexagongrid.fill", label: "Knowledge Node", desc: "Memory / Data")
-                    LegendItem(color: FWColors.cyanGlow, icon: "cpu", label: "System Core", desc: "Critical Component")
-                }
-            }
-            .frame(maxWidth: .infinity)
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -521,159 +511,6 @@ struct BottomPanel<Content: View>: View {
                 content
                 
                 Spacer()
-            }
-        }
-    }
-}
-
-struct TaskRow: View {
-    let name: String
-    let topic: String
-    let progress: Double
-    let color: Color
-    
-    var body: some View {
-        HStack(spacing: 10) {
-            // Progress circle
-            ZStack {
-                Circle()
-                    .stroke(color.opacity(0.2), lineWidth: 2)
-                    .frame(width: 24, height: 24)
-                
-                Circle()
-                    .trim(from: 0, to: progress)
-                    .stroke(color, style: StrokeStyle(lineWidth: 2, lineCap: .round))
-                    .frame(width: 24, height: 24)
-                    .rotationEffect(.degrees(-90))
-                
-                Text("\(Int(progress * 100))")
-                    .font(.system(size: 8, weight: .bold))
-                    .foregroundColor(color)
-            }
-            
-            VStack(alignment: .leading, spacing: 2) {
-                Text(name)
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundColor(FWColors.textSecondary)
-                
-                Text(topic)
-                    .font(.system(size: 9))
-                    .foregroundColor(FWColors.textMuted)
-            }
-            
-            Spacer()
-        }
-    }
-}
-
-struct ActivitySparkline: View {
-    var body: some View {
-        Canvas { context, size in
-            let points = [
-                CGPoint(x: 0, y: size.height * 0.7),
-                CGPoint(x: size.width * 0.1, y: size.height * 0.5),
-                CGPoint(x: size.width * 0.2, y: size.height * 0.6),
-                CGPoint(x: size.width * 0.3, y: size.height * 0.4),
-                CGPoint(x: size.width * 0.4, y: size.height * 0.5),
-                CGPoint(x: size.width * 0.5, y: size.height * 0.3),
-                CGPoint(x: size.width * 0.6, y: size.height * 0.4),
-                CGPoint(x: size.width * 0.7, y: size.height * 0.2),
-                CGPoint(x: size.width * 0.8, y: size.height * 0.3),
-                CGPoint(x: size.width * 0.9, y: size.height * 0.15),
-                CGPoint(x: size.width, y: size.height * 0.25)
-            ]
-            
-            var path = Path()
-            path.move(to: points[0])
-            for point in points.dropFirst() {
-                path.addLine(to: point)
-            }
-            
-            context.stroke(
-                path,
-                with: .color(FWColors.cyan),
-                lineWidth: 2
-            )
-            
-            // Add glow
-            context.stroke(
-                path,
-                with: .color(FWColors.cyan.opacity(0.3)),
-                lineWidth: 6
-            )
-        }
-    }
-}
-
-struct ActivityMetric: View {
-    let label: String
-    let value: String
-    
-    var body: some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(.system(size: 14, weight: .bold))
-                .foregroundColor(FWColors.textPrimary)
-            
-            Text(label)
-                .font(.system(size: 9))
-                .foregroundColor(FWColors.textMuted)
-        }
-    }
-}
-
-struct EventRow: View {
-    let icon: String
-    let color: Color
-    let text: String
-    let time: String
-    
-    var body: some View {
-        HStack(spacing: 8) {
-            Image(systemName: icon)
-                .font(.system(size: 10))
-                .foregroundColor(color)
-                .frame(width: 16)
-            
-            Text(text)
-                .font(.system(size: 10))
-                .foregroundColor(FWColors.textSecondary)
-                .lineLimit(1)
-            
-            Spacer()
-            
-            Text(time)
-                .font(.system(size: 9))
-                .foregroundColor(FWColors.textMuted)
-        }
-    }
-}
-
-struct LegendItem: View {
-    let color: Color
-    let icon: String
-    let label: String
-    let desc: String
-    
-    var body: some View {
-        HStack(spacing: 8) {
-            Circle()
-                .fill(color)
-                .frame(width: 8, height: 8)
-            
-            Image(systemName: icon)
-                .font(.system(size: 10))
-                .foregroundColor(color)
-                .frame(width: 16)
-            
-            VStack(alignment: .leading, spacing: 0) {
-                Text(label)
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundColor(FWColors.textSecondary)
-                
-                Text(desc)
-                    .font(.system(size: 9))
-                    .foregroundColor(FWColors.textMuted)
             }
         }
     }
