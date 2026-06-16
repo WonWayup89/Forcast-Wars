@@ -56,7 +56,7 @@ struct ConstellationNetworkView: View {
             
             // Constellation nodes
             ForEach(constellations) { constellation in
-                ConstellationNode(
+                LegacyConstellationNode(
                     data: constellation,
                     position: CGPoint(
                         x: 400 + cos(deg2rad(constellation.angle)) * constellation.distance,
@@ -123,8 +123,8 @@ struct ConstellationConnectionLine: View {
     }
 }
 
-struct ConstellationNode: View {
-    let data: ConstellationData
+struct LegacyConstellationNode: View {
+    let data: LegacyConstellationData
     let position: CGPoint
     @State private var isHovered = false
     

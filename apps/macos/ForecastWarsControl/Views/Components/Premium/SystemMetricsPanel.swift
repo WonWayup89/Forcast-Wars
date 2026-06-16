@@ -4,6 +4,8 @@ import SwiftUI
 
 struct SystemMetricsPanel: View {
     @EnvironmentObject var appState: AppState
+    let onViewAllTasks: (() -> Void)?
+    let onViewAllEvents: (() -> Void)?
     
     var body: some View {
         GlassCardPremium(
@@ -14,7 +16,7 @@ struct SystemMetricsPanel: View {
         ) {
             HStack(spacing: 0) {
                 // Active Tasks Panel
-                ActiveTasksPanel()
+                ActiveTasksPanel(onViewAll: onViewAllTasks)
                     .frame(width: 280)
                 
                 Divider()
@@ -28,7 +30,7 @@ struct SystemMetricsPanel: View {
                     .background(Color.white.opacity(0.08))
                 
                 // Recent Events Panel
-                RecentEventsPanel()
+                RecentEventsPanel(onViewAll: onViewAllEvents)
                     .frame(width: 280)
                 
                 Divider()
@@ -47,6 +49,7 @@ struct SystemMetricsPanel: View {
 
 struct ActiveTasksPanel: View {
     @EnvironmentObject var appState: AppState
+    let onViewAll: (() -> Void)?
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -59,7 +62,7 @@ struct ActiveTasksPanel: View {
                 
                 Spacer()
                 
-                Button(action: { /* View all */ }) {
+                Button(action: { onViewAll?() }) {
                     Text("View All")
                         .font(.system(size: 9, weight: .medium))
                         .foregroundColor(.cyan)
@@ -315,6 +318,7 @@ struct Sparkline: View {
 
 struct RecentEventsPanel: View {
     @EnvironmentObject var appState: AppState
+    let onViewAll: (() -> Void)?
     
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -327,7 +331,7 @@ struct RecentEventsPanel: View {
                 
                 Spacer()
                 
-                Button(action: { /* View all */ }) {
+                Button(action: { onViewAll?() }) {
                     Text("View All")
                         .font(.system(size: 9, weight: .medium))
                         .foregroundColor(.cyan)
@@ -344,35 +348,35 @@ struct RecentEventsPanel: View {
                     icon: "person.badge.plus",
                     text: "New agent \"Hypatia\" created",
                     time: "2m ago",
-                    color: .cyan
+                    color: Color.cyan
                 )
                 
                 EventRow(
                     icon: "checkmark.circle",
                     text: "Debate \"Elon Mars Colony\" resolved",
                     time: "5m ago",
-                    color: .green
+                    color: Color.green
                 )
                 
                 EventRow(
                     icon: "archivebox",
                     text: "Memory archived: 1.2K insights",
                     time: "8m ago",
-                    color: .blue
+                    color: Color.blue
                 )
                 
                 EventRow(
                     icon: "star.fill",
                     text: "New constellation node activated",
                     time: "10m ago",
-                    color: .purple
+                    color: Color.purple
                 )
                 
                 EventRow(
                     icon: "server.rack",
                     text: "System backup completed",
                     time: "15m ago",
-                    color: .orange
+                    color: Color.orange
                 )
             }
             .padding(.horizontal, 16)
@@ -467,7 +471,7 @@ struct LegendItem: View {
     ZStack {
         Color.black.ignoresSafeArea()
         
-        SystemMetricsPanel()
+        SystemMetricsPanel(onViewAllTasks: nil, onViewAllEvents: nil)
             .padding(40)
             .environmentObject(AppState())
     }

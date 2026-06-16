@@ -52,13 +52,17 @@ struct AgentConstellationDashboardPremium: View {
                     // Right panels (only on Constellation tab)
                     if selectedTab == "Constellation" {
                         rightPanels
+                            .transition(.move(edge: .trailing).combined(with: .opacity))
                     }
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 12)
                 
                 // Bottom metrics panel
-                SystemMetricsPanel()
+                SystemMetricsPanel(
+                    onViewAllTasks: { selectedTab = "Missions" },
+                    onViewAllEvents: { selectedTab = "Analytics" }
+                )
                     .padding(.horizontal, 12)
                     .padding(.bottom, 12)
                     .frame(height: 180)
@@ -127,10 +131,13 @@ struct AgentConstellationDashboardPremium: View {
     
     private var rightPanels: some View {
         VStack(spacing: 16) {
-            LiveDebateFeedPanel()
+            LiveDebateFeedPanel(
+                onViewAllDebates: { selectedTab = "Debates" },
+                onEnterDebate: { _ in selectedTab = "Debates" }
+            )
                 .frame(height: 380)
             
-            AgentCommunicationsPanel()
+            AgentCommunicationsPanel(onClose: nil)
                 .frame(maxHeight: .infinity)
         }
         .frame(width: 340)

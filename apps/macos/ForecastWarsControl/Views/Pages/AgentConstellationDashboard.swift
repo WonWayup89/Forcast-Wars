@@ -534,7 +534,7 @@ extension AgentConstellationDashboard {
             PanelBox(title: "RECENT EVENTS", viewAllAction: { showAllEvents() }) {
                 VStack(alignment: .leading, spacing: 10) {
                     ForEach(appState.systemEvents) { event in
-                        EventRow(text: event.text, time: event.time) {
+                        LegacyEventRow(text: event.text, time: event.time) {
                             showEventDetail(event)
                         }
                     }
@@ -957,7 +957,7 @@ struct MetricMini: View {
     }
 }
 
-struct EventRow: View {
+struct LegacyEventRow: View {
     let text: String
     let time: String
     let action: () -> Void

@@ -4,6 +4,8 @@ import SwiftUI
 
 struct LiveDebateFeedPanel: View {
     @EnvironmentObject var appState: AppState
+    let onViewAllDebates: (() -> Void)?
+    let onEnterDebate: ((UUID) -> Void)?
     
     var body: some View {
         GlassCardPremium(
@@ -22,7 +24,7 @@ struct LiveDebateFeedPanel: View {
                     
                     Spacer()
                     
-                    Button(action: { /* View all debates */ }) {
+                    Button(action: { onViewAllDebates?() }) {
                         Text("View All Debates →")
                             .font(.system(size: 10, weight: .medium))
                             .foregroundColor(.cyan)
@@ -38,10 +40,10 @@ struct LiveDebateFeedPanel: View {
                 
                 // Active debate
                 if let debate = appState.debateEngine.activeDebates.first {
-                    ActiveDebateCard(debate: debate)
+                    ActiveDebateCard(debate: debate, onEnterDebate: onEnterDebate)
                         .padding(16)
                 } else {
-                    EmptyDebateState()
+                    EmptyDebateStatePremium()
                         .padding(40)
                 }
             }
@@ -53,6 +55,7 @@ struct LiveDebateFeedPanel: View {
 
 struct ActiveDebateCard: View {
     let debate: RunningDebate
+    let onEnterDebate: ((UUID) -> Void)?
     
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -121,7 +124,7 @@ struct ActiveDebateCard: View {
             }
             
             // Enter button
-            Button(action: { /* Enter debate arena */ }) {
+            Button(action: { onEnterDebate?(debate.id) }) {
                 HStack {
                     Text("Enter Debate Arena")
                         .font(.system(size: 12, weight: .medium))
@@ -291,7 +294,7 @@ struct ArgumentRow: View {
 
 // MARK: - Empty State
 
-struct EmptyDebateState: View {
+struct EmptyDebateStatePremium: View {
     var body: some View {
         VStack(spacing: 16) {
             Image(systemName: "bubble.left.and.bubble.right")
@@ -315,6 +318,7 @@ struct EmptyDebateState: View {
 struct AgentCommunicationsPanel: View {
     @EnvironmentObject var appState: AppState
     @State private var messages: [AgentCommMessage] = []
+    let onClose: (() -> Void)?
     
     var body: some View {
         GlassCardPremium(
@@ -333,9 +337,12 @@ struct AgentCommunicationsPanel: View {
                     
                     Spacer()
                     
-                    Image(systemName: "xmark")
-                        .font(.system(size: 10))
-                        .foregroundColor(.white.opacity(0.5))
+                    Button(action: { onClose?() }) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 10))
+                            .foregroundColor(.white.opacity(0.5))
+                    }
+                    .buttonStyle(.plain)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
@@ -441,10 +448,10 @@ struct CommunicationRow: View {
         Color.black.ignoresSafeArea()
         
         HStack(spacing: 20) {
-            LiveDebateFeedPanel()
+            LiveDebateFeedPanel(onViewAllDebates: nil, onEnterDebate: nil)
                 .frame(width: 340, height: 420)
             
-            AgentCommunicationsPanel()
+            AgentCommunicationsPanel(onClose: nil)
                 .frame(width: 340, height: 420)
         }
         .padding(40)
